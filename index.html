@@ -6,8 +6,8 @@
 <meta name="theme-color" content="#8061a8">
 <meta name="description" content="بصيص — رسائل هادية، تحديات يومية، أذكار ومساحة ليومياتك.">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png" type="image/png">
-<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="icon" href="icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>بصيص 💫🌚🤍 — كل يوم بداية</title>
 <style>
 :root{--bg:#f7f4fb;--ink:#30263c;--muted:#82788d;--purple:#8061a8;--lav:#eee7f7;--pink:#f8e9ef;--gold:#e8c98b;--white:#fff;--line:#eee8f2}
@@ -389,7 +389,6 @@ function acceptChallenge(){if(!chState.accepted.includes(chIdx))chState.accepted
 function completeChallenge(){acceptChallenge();if(!chState.done.includes(chIdx))chState.done.push(chIdx);localStorage.setItem('baseesChallenges',JSON.stringify(chState));renderChallenge()}
 renderChallenge();
 
-// Full Azkar lists with daily progress persistence
 let zekrTab=new Date().getHours()>=16||new Date().getHours()<4?'evening':'morning';
 const zekrStorageKey='baseesAzkarProgress';
 let zekrSaved=JSON.parse(localStorage.getItem(zekrStorageKey)||'null');
@@ -425,7 +424,6 @@ function toggleZekr(k,target){
 }
 switchZekrTab(zekrTab);
 
-// Counter & vibration/audio tick
 let vibEnabled=localStorage.getItem('baseesVib')!=='off';
 function updateVibBtn(){
  document.getElementById('vibToggleBtn').textContent=vibEnabled?'الاهتزاز: مفعّل':'الاهتزاز: مغلق';
@@ -565,7 +563,6 @@ setTimeout(()=>{
 }, 2200);
 </script>
 <script>
-// تسجيل التطبيق للعمل دون إنترنت بعد أول زيارة على رابط HTTPS.
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
     navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW registration failed:', err));
