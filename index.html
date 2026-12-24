@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8061a8">
+<meta name="description" content="بصيص — رسائل هادية، تحديات يومية، أذكار ومساحة ليومياتك.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>بصيص 💫🌚🤍 — كل يوم بداية</title>
+<style>
+:root{--bg:#f7f4fb;--ink:#30263c;--muted:#82788d;--purple:#8061a8;--lav:#eee7f7;--pink:#f8e9ef;--gold:#e8c98b;--white:#fff;--line:#eee8f2}
+*{box-sizing:border-box}body{margin:0;background:
+  radial-gradient(circle at 22% 14%, rgba(255,214,170,.48), transparent 35%),
+  linear-gradient(180deg,#cde6e2 0%,#e9e2f2 52%,#d6e8dc 100%);
+  font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
+.phone{max-width:440px;min-height:100vh;margin:auto;background:
+  linear-gradient(180deg, rgba(251,249,252,.58) 0%, rgba(246,249,248,.68) 55%, rgba(232,244,237,.78) 100%),
+  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 900'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23b9dcd8'/%3E%3Cstop offset='48%25' stop-color='%23f4e3dc'/%3E%3Cstop offset='100%25' stop-color='%23c5e1cf'/%3E%3C/linearGradient%3E%3ClinearGradient id='lake' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%239ec9c9'/%3E%3Cstop offset='100%25' stop-color='%2379aba8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='440' height='900' fill='url(%23sky)'/%3E%3Ccircle cx='95' cy='150' r='54' fill='%23ffd8a8' opacity='.85'/%3E%3Cpath d='M0 490 Q115 415 235 480 T440 455 L440 900 L0 900 Z' fill='%239ec2b0' opacity='.75'/%3E%3Cpath d='M0 570 Q150 520 300 575 T440 555 L440 900 L0 900 Z' fill='url(%23lake)' opacity='.78'/%3E%3Cpath d='M0 680 Q130 620 260 675 T440 650 L440 900 L0 900 Z' fill='%236c9e87' opacity='.82'/%3E%3C/svg%3E") center/cover no-repeat;
+  box-shadow:0 0 40px #49315b14;position:relative;padding-bottom:88px;overflow:hidden}
+header{padding:10px 20px 14px;background:linear-gradient(135deg,#6f548f,#9b80b8);color:white;border-radius:0 0 28px 28px;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center}
+.avatar{width:46px;height:46px;border-radius:50%;background:#ffffff26;border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;font-size:22px;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.greeting{font-size:20px;font-weight:bold;margin-top:20px}.sub{font-size:12px;opacity:.85;margin-top:5px}
+main{padding:11px 15px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:8px 3px 12px}.section-head h2{font-size:16px;margin:0}.small{font-size:11px;color:var(--muted)}
+.card{background:white;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 7px 20px #4b32600b;margin-bottom:15px}
+.message-card{background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(251,247,255,.92));position:relative;overflow:hidden}
+.challenge-card{background:linear-gradient(145deg,#fff,#f9f4ff);position:relative;overflow:hidden}
+.pill{display:inline-block;background:var(--lav);color:#70548f;border-radius:20px;padding:6px 10px;font-size:11px}
+.msg-title{font-size:19px;font-weight:bold;margin:14px 0 10px}.msg{font-size:14px;line-height:2.05;color:#554a60;min-height:110px}
+.actions{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}.btn{touch-action:manipulation;-webkit-tap-highlight-color:transparent;border:0;border-radius:13px;padding:11px 14px;font-family:inherit;font-size:12px;cursor:pointer}.primary{background:var(--purple);color:white}.secondary{background:#f1ebf7;color:#70548f}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.tile{background:white;border:1px solid var(--line);border-radius:17px;padding:15px;min-height:96px;text-align:right;cursor:pointer;color:var(--ink)}.tile .emoji{font-size:22px}.tile strong{display:block;font-size:13px;margin-top:9px}.tile span{display:block;font-size:11px;color:var(--muted);margin-top:4px}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(440px,100%);height:72px;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;padding-bottom:env(safe-area-inset-bottom);z-index:3}.nav{border:0;background:none;color:#8b8095;font:10px Tahoma;cursor:pointer}.nav b{display:block;font-size:20px;margin-bottom:4px}.nav.active{color:#765994}
+.panel{display:none;opacity:0;transform:translateY(6px);transition:opacity .22s ease,transform .22s ease}.panel.active{display:block;opacity:1;transform:translateY(0)}
+.note{font-size:11px;line-height:1.8;color:#81758c;background:#f7f2fa;border-radius:13px;padding:11px;margin-top:12px}
+.back{background:none;border:0;color:#765994;font:12px Tahoma;cursor:pointer;padding:0;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.progress{height:8px;background:#eee8f3;border-radius:10px;overflow:hidden;margin-top:10px}.progress i{display:block;width:0%;height:100%;background:linear-gradient(90deg,#9275b1,#d2b6e5);border-radius:10px}
+textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:13px;padding:12px;font:13px Tahoma}
+textarea{resize:vertical;min-height:90px}
+.task-item{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:14px;background:#fcfaff;margin-top:8px}
+.task-item.done{opacity:.72;text-decoration:line-through}
+.praise{margin-top:12px;padding:12px;border-radius:14px;background:#e8f4ff;color:#1f588a;font-weight:bold;text-align:center;display:none}
+@media(min-width:500px){body{padding:20px 0}.phone{border-radius:28px;min-height:850px}.bottom{bottom:20px;border-radius:0 0 28px 28px}}
+body.dark{--bg:#17131d;--ink:#f1eaf7;--muted:#b8adbf;--purple:#a98acb;--lav:#34283f;--pink:#3c2937;--white:#211b29;--line:#3a3043;background:#15121a;color:var(--ink)}
+body.dark .card,body.dark .tile,body.dark .task-item{background:#292232;border-color:#40364a;color:var(--ink)}
+body.dark .message-card,body.dark .challenge-card{background:linear-gradient(145deg,#292232,#30263a)}
+body.dark .msg{color:#e0d6e8}
+body.dark .small,body.dark .tile span{color:#b8adbf}
+body.dark .bottom{background:#211b29;border-color:#40364a}
+body.dark .nav{color:#b8adbf}body.dark .nav.active{color:#d6b9f2}
+body.dark .secondary{background:#40334d;color:#eadcf7}
+body.dark .note{background:#342a3e;color:#d8c8e8}
+body.dark textarea,body.dark input[type=text]{background:#292232;color:#f1eaf7;border-color:#40364a}
+
+.splash{
+  position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:10px;
+  background:
+    radial-gradient(ellipse at 32% 24%, rgba(255,246,220,.25), transparent 36%),
+    linear-gradient(180deg, rgba(6,12,26,.35) 0%, rgba(10,20,40,.45) 55%, rgba(4,10,18,.78) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 900'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23040a16'/%3E%3Cstop offset='55%25' stop-color='%230b1c30'/%3E%3Cstop offset='100%25' stop-color='%23061322'/%3E%3C/linearGradient%3E%3CradialGradient id='glow' cx='0.5' cy='0.5' r='0.5'%3E%3Cstop offset='0%25' stop-color='%23ffffff' stop-opacity='.95'/%3E%3Cstop offset='40%25' stop-color='%23cbe4ff' stop-opacity='.25'/%3E%3Cstop offset='100%25' stop-color='%230b1c30' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='440' height='900' fill='url(%23sky)'/%3E%3Ccircle cx='145' cy='240' r='110' fill='url(%23glow)'/%3E%3Cpath d='M162 200 A42 42 0 1 0 176 276 A34 34 0 1 1 162 200 Z' fill='%23fffdf5'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='50' cy='90' r='1.4' opacity='.8'/%3E%3Ccircle cx='110' cy='150' r='1.8' opacity='.9'/%3E%3Ccircle cx='210' cy='70' r='1.2' opacity='.7'/%3E%3Ccircle cx='280' cy='130' r='1.6' opacity='.85'/%3E%3Ccircle cx='350' cy='95' r='1.3' opacity='.75'/%3E%3Ccircle cx='390' cy='210' r='1.7' opacity='.8'/%3E%3Ccircle cx='80' cy='310' r='1.2' opacity='.65'/%3E%3Ccircle cx='250' cy='280' r='1.5' opacity='.8'/%3E%3Ccircle cx='330' cy='340' r='1.2' opacity='.7'/%3E%3C/g%3E%3Crect y='590' width='440' height='310' fill='%2305101c'/%3E%3Cpolygon points='135,590 165,590 185,900 115,900' fill='%23dceeff' opacity='.18'/%3E%3Ccircle cx='320' cy='588' r='2' fill='%23ffb966'/%3E%3Ccircle cx='340' cy='589' r='2.5' fill='%23ffd28a'/%3E%3Ccircle cx='365' cy='588' r='1.8' fill='%237cc7ff'/%3E%3C/svg%3E") center/cover no-repeat;
+  color:#fff;text-align:center;transition:opacity .45s ease,visibility .45s ease;
+}
+.splash.hide{opacity:0;visibility:hidden;pointer-events:none}
+.splash .sp-brand{font-size:33px;font-weight:900;letter-spacing:.2px;text-shadow:0 4px 22px rgba(0,0,0,.75)}
+.splash .sp-tag{font-size:16px;font-weight:800;opacity:.98;text-shadow:0 2px 14px rgba(0,0,0,.75)}
+.toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:#30263c;color:#fff;padding:10px 16px;border-radius:14px;font-size:12px;z-index:60;opacity:0;pointer-events:none;transition:opacity .25s ease}
+.toast.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="splash" id="splashScreen">
+ <div class="sp-brand">بصيص 💫🌚🤍</div>
+ <div class="sp-tag">كل يوم بداية</div>
+</div>
+<div class="toast" id="toastBox"></div>
+<div class="phone">
+<header>
+ <div class="top" style="justify-content:flex-end;align-items:flex-start;min-height:46px">
+  <button type="button" class="avatar" id="themeToggleBtn" onclick="toggleTheme()" aria-label="تغيير مظهر التطبيق">☀️</button>
+ </div>
+ <div class="greeting" style="margin-top:-38px;padding-left:56px;font-size:20px;line-height:1.3">أهلاً بيك في بصيص 🤍</div>
+ <div class="sub" style="margin-top:6px">خد نفس… يمكن رسالة النهارده تكون نورك الصغير.</div>
+</header>
+<main>
+ <section id="home" class="panel active">
+  <div class="card message-card">
+   <div class="row" style="margin-bottom:10px"><span class="pill" id="dayPill">رسالة اليوم</span></div>
+   <div class="small" id="baseesForYou" style="margin-bottom:10px;line-height:1.7;color:var(--muted)"></div>
+   <div class="msg-title" id="msgTitle">لسه في أمل</div>
+   <div class="msg" id="msgText"></div>
+   <div class="actions">
+    <button class="btn primary" id="saveBtn">♡ احفظ الرسالة</button>
+    <button class="btn secondary" id="shareBtn" onclick="shareMessage()">مشاركة</button>
+   </div>
+  </div>
+ </section>
+
+ <section id="sections" class="panel">
+  <div class="section-head"><h2>كل أقسام بصيص 🤍</h2><span class="small">اختار القسم اللي تحبه</span></div>
+  <div class="grid">
+   <button class="tile" onclick="showPanel('todayStep')"><div class="emoji">🌱</div><strong>خطوة النهارده</strong><span>كل إنجاز كبير بدأ بخطوة صغيرة.</span></button>
+   <button class="tile" onclick="showPanel('maybeDifferent')"><div class="emoji">🦋</div><strong>يمكن المرة دي غير</strong><span>تحدي مختلف كل يوم لنفسك</span></button>
+   <button class="tile" onclick="showPanel('mood')"><div class="emoji">💗</div><strong>أنا محتاج إيه؟</strong><span>رسالة حسب إحساسك</span></button>
+   <button class="tile" onclick="showPanel('zekr')"><div class="emoji">🌙</div><strong>ركن الذكر</strong><span>أذكار الصباح والمساء</span></button>
+   <button class="tile" onclick="showPanel('steps')"><div class="emoji">👣</div><strong>كل خطوة بصيص</strong><span>خطوتك وهدفك</span></button>
+   <button class="tile" onclick="showPanel('diary')"><div class="emoji">📖</div><strong>يومياتي</strong><span>مساحة ليك وحدك</span></button>
+   <button class="tile" onclick="showPanel('rating')"><div class="emoji">⭐</div><strong>رأيك يهمنا</strong><span>قيّم بصيص واقترح علينا</span></button>
+   <button class="tile" onclick="showPanel('shareApp')"><div class="emoji">📤</div><strong>مشاركة التطبيق</strong><span>ابعت بصيص للي تحبهم</span></button>
+  </div>
+ </section>
+
+ <section id="todayStep" class="panel">
+  <button class="back" onclick="showPanel('home')">→ رجوع للرئيسية</button>
+  <div class="section-head"><h2>خطوة النهارده 🌱</h2><span class="small">كل إنجاز كبير بدأ بخطوة صغيرة.</span></div>
+  <div class="card">
+   <div class="actions" style="margin-top:0">
+    <button class="btn primary" data-scope="daily" onclick="switchScope('daily')">يومية</button>
+    <button class="btn secondary" data-scope="weekly" onclick="switchScope('weekly')">أسبوعية</button>
+    <button class="btn secondary" data-scope="monthly" onclick="switchScope('monthly')">شهرية</button>
+   </div>
+   <div class="actions">
+    <input type="text" id="newTaskInput" placeholder="اكتب مهمة جديدة...">
+    <button class="btn primary" onclick="addTask()">إضافة</button>
+   </div>
+   <div id="taskList"></div>
+   <div class="praise" id="praiseBanner">برافو يبطل 💙</div>
+  </div>
+ </section>
+
+ <section id="maybeDifferent" class="panel">
+  <button class="back" onclick="showPanel('home')">→ رجوع للرئيسية</button>
+  <div class="section-head"><h2>يمكن المرة دي غير 🦋</h2><span class="small" id="challengeStreak">0 / 31 منجز</span></div>
+  <div class="card challenge-card">
+   <span class="pill">🌱 تحدي النهارده</span>
+   <div class="msg-title" id="challengeTitle"></div>
+   <div class="msg" id="challengeDesc" style="min-height:auto"></div>
+   <div class="actions">
+    <button class="btn secondary" onclick="acceptChallenge()">قبلت التحدي</button>
+    <button class="btn primary" onclick="completeChallenge()">أنجزت التحدي</button>
+   </div>
+   <div class="note" id="challengeStatus"></div>
+  </div>
+  <div class="card">
+   <div class="msg-title">ختام الشهر</div>
+   <div class="small" style="line-height:1.9">«30 يوم عدّوا… يمكن المرة دي غير، ويمكن إنت اللي بقيت غير للأحسن.» 🤍</div>
+  </div>
+ </section>
+
+ <section id="mood" class="panel">
+  <button class="back" onclick="showPanel('home')">→ رجوع للرئيسية</button><div class="section-head"><h2>أنا محتاج إيه؟</h2></div>
+  <div class="grid">
+   <button class="tile" onclick="moodMsg('تشجيع','إنت مش محتاج تكون جاهز 100٪ عشان تبدأ. خد أول خطوة، والباقي هيتضح في الطريق.')">🔥<strong>تشجيع</strong><span>محتاج دفعة</span></button>
+   <button class="tile" onclick="moodMsg('طمأنينة','مش لازم تفهم كل حاجة دلوقتي. اهدى، وخد يومك خطوة خطوة.')">🤍<strong>طمأنينة</strong><span>محتاج أهدى</span></button>
+   <button class="tile" onclick="moodMsg('أمل','مش معنى إن الطريق اتأخر إن الحلم انتهى. يمكن أجمل أيامك في طريقها ليك.')">🌈<strong>أمل</strong><span>حاسس إن مفيش أمل</span></button>
+   <button class="tile" onclick="moodMsg('قوة','افتكر كل مرة وقعت فيها وقومت. جواك قوة يمكن إنت نفسك نسيتها.')">🌱<strong>قوة</strong><span>حاسس إني ضعيف</span></button>
+  </div>
+  <div class="card" id="moodResult" style="display:none;margin-top:14px"><span class="pill" id="moodTitle"></span><div class="msg" id="moodText" style="margin-top:12px"></div></div>
+ </section>
+
+ <section id="zekr" class="panel">
+  <button class="back" onclick="showPanel('home')">→ رجوع للرئيسية</button><div class="section-head"><h2>ركن الذكر</h2><span class="small">أذكار الصباح والمساء</span></div>
+  <div class="card">
+   <div class="actions" style="margin-top:0">
+    <button type="button" class="btn primary" id="tabMorning" onclick="switchZekrTab('morning')">أذكار الصباح</button>
+    <button type="button" class="btn secondary" id="tabEvening" onclick="switchZekrTab('evening')">أذكار المساء</button>
+   </div>
+   <div id="fullZekrList" style="margin-top:12px"></div>
+  </div>
+  <div class="card" style="text-align:center">
+   <div style="font-size:30px">🌿</div>
+   <div class="msg-title" id="counterZekrText">الحمد لله</div>
+   <div class="actions" style="justify-content:center;margin-top:8px">
+    <button type="button" class="btn secondary" onclick="setCounterPhrase('الحمد لله')">الحمد لله</button>
+    <button type="button" class="btn secondary" onclick="setCounterPhrase('سبحان الله')">سبحان الله</button>
+    <button type="button" class="btn secondary" onclick="setCounterPhrase('الله أكبر')">الله أكبر</button>
+    <button type="button" class="btn secondary" onclick="setCounterPhrase('أستغفر الله')">أستغفر الله</button>
+    <button type="button" class="btn secondary" onclick="setCounterPhrase('لا حول ولا قوة إلا بالله')">لا حول ولا قوة إلا بالله</button>
+    <button type="button" class="btn secondary" onclick="setCounterPhrase('لا إله إلا الله')">لا إله إلا الله</button>
+   </div>
+   <div class="small" style="margin-top:10px">عدّاد تسبيح</div>
+   <div style="font-size:38px;margin:18px" id="counter">0</div>
+   <button type="button" class="btn primary" id="countZekrBtn">سبّح</button>
+   <button type="button" class="btn secondary" id="resetZekrBtn">تصفير</button>
+   <button type="button" class="btn secondary" id="vibToggleBtn" onclick="toggleVib()">الاهتزاز: مفعّل</button>
+  </div>
+ </section>
+
+ <section id="steps" class="panel">
+  <button class="back" onclick="showPanel('home')">→ رجوع للرئيسية</button><div class="section-head"><h2>كل خطوة بصيص</h2></div>
+  <div class="card">
+   <div class="row"><strong>هدفك النهارده</strong><span class="pill" id="stepsDatePill">يومي · 0 إلى 5,000</span></div>
+   <div style="font-size:30px;margin-top:14px"><span id="stepsCount">0</span> <span class="small">/ <span id="stepsGoalLabel">5,000</span> خطوة</span></div>
+   <div class="progress"><i id="stepsBar" style="width:0%"></i></div>
+   <div class="actions">
+    <button type="button" class="btn primary" onclick="changeSteps(250)">+250 خطوة</button>
+    <button type="button" class="btn secondary" onclick="changeSteps(-100)">-100</button>
+   </div>
+   <div class="note" id="stepsGoalMsg" style="display:none;background:#e8f4ff;color:#1f588a;font-weight:bold;text-align:center">مبروك! وصلت لـ 5,000 خطوة النهارده 🤍 خطوة حلوة تفتخر بيها.</div>
+  </div>
+ </section>
+
+ <section id="diary" class="panel">
+  <button class="back" onclick="showPanel('home')">→ رجوع للرئيسية</button><div class="section-head"><h2>مساحة ليك وحدك</h2></div>
+  <div class="card"><div class="msg-title">إيه أحلى حاجة حصلتلك النهارده؟</div><textarea id="diaryInput" placeholder="اكتب لنفسك..."></textarea><div class="row" style="margin-top:10px"><span class="small" id="diaryStatus">يُحفظ تلقائيًا</span><button class="btn primary" onclick="saveDiaryNow()">احفظ يومياتي</button></div></div>
+ </section>
+
+ <section id="rating" class="panel">
+  <button class="back" onclick="showPanel('home')">→ رجوع للرئيسية</button><div class="section-head"><h2>رأيك يهمنا ⭐</h2><span class="small">بصيص بيكبر برأيك</span></div>
+  <div class="card"><div class="msg-title">تقييمك للتطبيق</div><textarea id="ratingText" placeholder="اكتب رأيك أو اقتراحك هنا..."></textarea><button class="btn primary" style="margin-top:10px" onclick="showToast('شكرًا لرأيك 🤍')">احفظ تقييمي</button></div>
+  <div class="card">
+   <div class="msg-title">ألوان التطبيق 🎨</div>
+   <div class="small" style="margin-bottom:10px">اختار اللون اللي يريح عينك</div>
+   <div class="actions" style="margin-top:0">
+    <button type="button" class="btn primary" onclick="setPalette('lavender')">لافندر</button>
+    <button type="button" class="btn secondary" onclick="setPalette('mint')">نعناعي هادي</button>
+    <button type="button" class="btn secondary" onclick="setPalette('rose')">وردي دافئ</button>
+    <button type="button" class="btn secondary" onclick="setPalette('sand')">رملي ذهبي</button>
+   </div>
+  </div>
+ </section>
+
+ <section id="shareApp" class="panel">
+  <button class="back" onclick="showPanel('home')">→ رجوع للرئيسية</button><div class="section-head"><h2>مشاركة التطبيق 📤</h2><span class="small">انشر النور</span></div>
+  <div class="card"><div class="msg" style="min-height:auto">«بصيص 💫🌚🤍 — كل يوم بداية. رسائل هادية، تحديات يومية، وأذكار في مكان واحد.»</div><div class="actions"><button class="btn primary" onclick="copyAppInvite()">نسخ النص</button></div><div class="note" id="shareAppStatus">جاهز للمشاركة 🤍</div></div>
+ </section>
+
+ <section id="saved" class="panel"><div class="section-head"><h2>رسائلي المفضلة</h2></div><div class="card" id="savedList"><div class="small">لسه ما حفظتش رسائل.</div></div></section>
+</main>
+<nav class="bottom">
+ <button class="nav active" data-panel="home" onclick="showPanel('home')"><b>⌂</b>الرئيسية</button>
+ <button class="nav" data-panel="sections" onclick="showPanel('sections')"><b>▦</b>الأقسام</button>
+ <button class="nav" data-panel="saved" onclick="showPanel('saved')"><b>♡</b>المفضلة</button>
+</nav>
+</div>
+
+<script>
+const messages={
+ 12:["الصبر","مش كل تأخير حرمان، ساعات ربنا بيأخر عنك حاجة لحد ما تبقى مستعد ليها."],
+ 15:["افتخر بنفسك","افتخر بنفسك حتى لو محدش لاحظ تعبك، إنت الوحيد اللي عارف كام مرة كنت تعبان وابتسمت."],
+ 24:["خليك حنين على نفسك","افتكر إنك مش مطالب تكون أحسن نسخة من نفسك كل يوم، ومش كل مرة تتعثر فيها تبقى فشلت."]
+};
+const challenges=[
+ ["ابتسم لنفسك","بص في المراية وابتسم لنفسك، حتى لو يومك مش أحسن حاجة."],
+ ["كوباية مياه أول اليوم","اشرب كوباية مياه أول ما تصحى وقبل ما تمسك الموبايل."],
+ ["رسالة حلوة","ابعت رسالة لشخص غايب عنك وقوله إنه واحشك."],
+ ["ساعة من غير موبايل","اقضي ساعة كاملة بعيد عن الموبايل واعمل حاجة بتحبها."],
+ ["افتكر نعمة","اكتب نعمة في حياتك عمرك ما فكرت تشكر ربنا عليها."],
+ ["جرب حاجة جديدة","اعمل حاجة عمرك ما جربتها قبل كده، حتى لو أكلة سهلة أو طريق مختلف."],
+ ["سامح نفسك","افتكر غلطة قديمة، وقول لنفسك: أنا اتعلمت ومش لازم أفضل أعاقب نفسي."],
+ ["ساعد حد","اعمل حاجة حلوة لحد من غير ما تستنى مقابل."],
+ ["وقت هادي","اقعد 10 دقايق في هدوء، من غير دوشة ولا مشتتات، وخد نفس عميق 5 مرات."],
+ ["افرح نفسك","هات لنفسك حاجة بسيطة بتحبها أو اشرب مشروبك المفضل بهدوء."],
+ ["ارجع لحلم قديم","اكتب حلم كنت نفسك تحققه ولسه مستسلمتش ليه."],
+ ["كلمة طيبة","امدح شخص بصدق وقوله حاجة حلوة فيه."],
+ ["غيّر روتينك","غيّر حاجة صغيرة في يومك واعملها بطريقة مختلفة."],
+ ["اكتب لنفسك","اكتب لنفسك رسالة تقراها بعد شهر."],
+ ["اتعلم حاجة","اتعلم معلومة جديدة تمامًا وشاركها مع حد."],
+ ["رتّب ركنك","رتّب مكان صغير حواليك وخليه مريح ليك."],
+ ["يوم بلا مقارنة","متقارنش حياتك بحد النهارده، ركّز في طريقك وبس."],
+ ["قول شكرًا","اشكر شخص كان ليه أثر حلو في حياتك."],
+ ["خطوة شجاعة","اعمل خطوة صغيرة تجاه حاجة خايف تبدأها."],
+ ["احتفل بنفسك","اكتب 3 حاجات قدرت تعملها وفخور بنفسك بسببها."],
+ ["يوم من غير شكوى","حاول تلاحظ الحاجات الحلوة بدل التركيز على اللي مضايقك."],
+ ["ارجع للطبيعة","اقعد شوية في الشمس أو وسط الزرع واستمتع باللحظة."],
+ ["مفاجأة حلوة","فاجئ حد بتحبه بحاجة بسيطة."],
+ ["اتكلم مع نفسك بحب","طول اليوم اختار كلمات لطيفة بدل جلد الذات."],
+ ["حاجة بتأجلها","خلّص حاجة صغيرة بقالك فترة بتتهرب منها أو بتأجلها."],
+ ["نضّف قلبك","اكتب حاجة مضايقاك، وفكر إيه اللي ممكن يساعدك تتجاوزها."],
+ ["فضّي مساحة","امسح 10 صور أو تطبيقات مش محتاجها على موبايلك."],
+ ["قول لأ بهدوء","اعتذر عن حاجة واحدة بتستنزف طاقتك أو مش مريحاك."],
+ ["اصنع ذكرى","صوّر لحظة حلوة النهارده واحتفظ بيها."],
+ ["اقفل الشهر بامتنان","بص وراك واكتب أكتر حاجة اتعلمتها من الشهر ده في سطر."],
+ ["بداية جديدة","اكتب كلمة واحدة توصف إحساسك دلوقتي وأنت بتبدأ شهر جديد."]
+];
+const morningAzkar=[
+ {t:"آية الكرسي (البقرة: 255)",c:1},
+ {t:"المعوّذات: الإخلاص والفلق والناس",c:3},
+ {t:"أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير",c:1},
+ {t:"اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور",c:1},
+ {t:"اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليّ، وأبوء بذنبي فاغفر لي فإنه لا يغفر الذنوب إلا أنت",c:1},
+ {t:"اللهم إني أصبحت أُشهدك وأُشهد حملة عرشك، وملائكتك وجميع خلقك، أنك أنت الله لا إله إلا أنت وحدك لا شريك لك، وأن محمدًا عبدك ورسولك",c:4},
+ {t:"اللهم ما أصبح بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر",c:1},
+ {t:"اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت",c:3},
+ {t:"حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم",c:7},
+ {t:"بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم",c:3},
+ {t:"رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا",c:3},
+ {t:"يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله ولا تكلني إلى نفسي طرفة عين",c:1},
+ {t:"سبحان الله وبحمده: عدد خلقه، ورضا نفسه، وزنة عرشه، ومداد كلماته",c:3},
+ {t:"لا حول ولا قوة إلا بالله",c:10},
+ {t:"لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير",c:10},
+ {t:"سبحان الله وبحمده",c:100}
+];
+const eveningAzkar=[
+ {t:"آية الكرسي (البقرة: 255)",c:1},
+ {t:"المعوّذات: الإخلاص والفلق والناس",c:3},
+ {t:"أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير",c:1},
+ {t:"اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير",c:1},
+ {t:"اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليّ، وأبوء بذنبي فاغفر لي فإنه لا يغفر الذنوب إلا أنت",c:1},
+ {t:"اللهم إني أمسيت أُشهدك وأُشهد حملة عرشك، وملائكتك وجميع خلقك، أنك أنت الله لا إله إلا أنت وحدك لا شريك لك، وأن محمدًا عبدك ورسولك",c:4},
+ {t:"اللهم ما أمسى بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر",c:1},
+ {t:"اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت",c:3},
+ {t:"حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم",c:7},
+ {t:"أعوذ بكلمات الله التامات من شر ما خلق",c:3},
+ {t:"بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم",c:3},
+ {t:"رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا",c:3},
+ {t:"يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله ولا تكلني إلى نفسي طرفة عين",c:1},
+ {t:"لا حول ولا قوة إلا بالله",c:10},
+ {t:"لا إله إلا الله",c:10},
+ {t:"سبحان الله وبحمده",c:100},
+ {t:"اللهم صل وسلم على نبينا محمد",c:10}
+];
+
+const now=new Date(), today=now.getDate();
+const todayKey=`${now.getFullYear()}-${now.getMonth()+1}-${now.getDate()}`;
+function contentFor(d){return messages[d]||["خليك حنين على نفسك","افتكر إنك مش مطالب تكون أحسن نسخة من نفسك كل يوم، ومش كل مرة تتعثر فيها تبقى فشلت."]}
+function renderDay(d){const m=contentFor(d);document.getElementById('msgTitle').textContent=m[0];document.getElementById('msgText').textContent=m[1];document.getElementById('saveBtn').dataset.day=d;}
+renderDay(today);
+
+function showToast(msg){
+ const t=document.getElementById('toastBox');
+ if(!t)return;
+ t.textContent=msg; t.classList.add('show');
+ setTimeout(()=>t.classList.remove('show'),2000);
+}
+function showPanel(id){
+ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.panel===id));
+ const hdr=document.querySelector('header');
+ if(hdr)hdr.style.display=id==='home'?'':'none';
+ window.scrollTo(0,0);
+}
+function setTheme(mode){
+ document.body.classList.toggle('dark',mode==='dark');
+ try{localStorage.setItem('baseesTheme',mode)}catch(e){}
+ const t=document.getElementById('themeToggleBtn');
+ if(t)t.textContent=mode==='dark'?'🌙':'☀️';
+}
+function toggleTheme(){setTheme(document.body.classList.contains('dark')?'light':'dark')}
+setTheme(localStorage.getItem('baseesTheme')||'light');
+
+let savedDays=JSON.parse(localStorage.getItem('baseesSavedDays')||'[]');
+function renderSaved(){
+ const list=document.getElementById('savedList');
+ if(!savedDays.length){list.innerHTML='<div class="small">لسه ما حفظتش رسائل.</div>';return;}
+ list.innerHTML=savedDays.map(d=>{
+  const m=contentFor(d);
+  return `<div style="padding:12px 0;border-bottom:1px solid #eee8f2"><b>اليوم ${d} · ${m[0]}</b><div class="small" style="line-height:1.8;margin-top:6px">${m[1]}</div></div>`;
+ }).join('');
+}
+renderSaved();
+document.getElementById('saveBtn').onclick=()=>{
+ const d=+document.getElementById('saveBtn').dataset.day;
+ if(!savedDays.includes(d)){savedDays.push(d);localStorage.setItem('baseesSavedDays',JSON.stringify(savedDays));}
+ renderSaved();
+ document.getElementById('saveBtn').textContent='✓ اتحفظت';
+ showToast('اتحفظت في المفضلة 🤍');
+};
+function shareMessage(){
+ const text=`${document.getElementById('msgTitle').textContent} — بصيص\n${document.getElementById('msgText').textContent}`;
+ if(navigator.share){navigator.share({title:'بصيص',text}).catch(()=>{})}
+ else if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>showToast('تم نسخ الرسالة 🤍'))}
+}
+function moodMsg(t,m){document.getElementById('moodResult').style.display='block';document.getElementById('moodTitle').textContent=t;document.getElementById('moodText').textContent=m}
+
+let scope='daily';
+let tasks=JSON.parse(localStorage.getItem('baseesTasks')||'{"daily":[],"weekly":[],"monthly":[]}');
+function switchScope(s){scope=s;document.querySelectorAll('[data-scope]').forEach(b=>b.className=b.dataset.scope===s?'btn primary':'btn secondary');renderTasks()}
+function addTask(){const inp=document.getElementById('newTaskInput'),txt=inp.value.trim();if(!txt)return;tasks[scope].push({t:txt,done:false});inp.value='';localStorage.setItem('baseesTasks',JSON.stringify(tasks));renderTasks()}
+function toggleTask(i){tasks[scope][i].done=!tasks[scope][i].done;localStorage.setItem('baseesTasks',JSON.stringify(tasks));renderTasks()}
+function renderTasks(){
+ const list=tasks[scope]||[],el=document.getElementById('taskList');
+ el.innerHTML=list.length?list.map((x,i)=>`<div class="task-item ${x.done?'done':''}" onclick="toggleTask(${i})" style="cursor:pointer"><input type="checkbox" ${x.done?'checked':''} onclick="event.stopPropagation();toggleTask(${i})"><span>${x.t}</span></div>`).join(''):'<div class="small" style="margin-top:10px">لا توجد مهام بعد.</div>';
+ document.getElementById('praiseBanner').style.display=(list.length>0&&list.every(x=>x.done))?'block':'none';
+}
+renderTasks();
+
+const chIdx=(today-1)%challenges.length;
+let chState=JSON.parse(localStorage.getItem('baseesChallenges')||'{"accepted":[],"done":[]}');
+function renderChallenge(){
+ const [t,d]=challenges[chIdx];
+ document.getElementById('challengeTitle').textContent=t;
+ document.getElementById('challengeDesc').textContent=d;
+ document.getElementById('challengeStreak').textContent=`${chState.done.length} / 31 منجز`;
+ document.getElementById('challengeStatus').textContent=chState.done.includes(chIdx)?'تم إنجاز تحدي اليوم 🤍':(chState.accepted.includes(chIdx)?'تم قبول التحدي':'اضغط قبلت التحدي للبدء.');
+}
+function acceptChallenge(){if(!chState.accepted.includes(chIdx))chState.accepted.push(chIdx);localStorage.setItem('baseesChallenges',JSON.stringify(chState));renderChallenge()}
+function completeChallenge(){acceptChallenge();if(!chState.done.includes(chIdx))chState.done.push(chIdx);localStorage.setItem('baseesChallenges',JSON.stringify(chState));renderChallenge()}
+renderChallenge();
+
+// Full Azkar lists with daily progress persistence
+let zekrTab=new Date().getHours()>=16||new Date().getHours()<4?'evening':'morning';
+const zekrStorageKey='baseesAzkarProgress';
+let zekrSaved=JSON.parse(localStorage.getItem(zekrStorageKey)||'null');
+if(!zekrSaved||zekrSaved.date!==todayKey){
+ zekrSaved={date:todayKey,counts:{}};
+ localStorage.setItem(zekrStorageKey,JSON.stringify(zekrSaved));
+}
+let zekrCounts=zekrSaved.counts||{};
+function saveAzkarProgress(){
+ localStorage.setItem(zekrStorageKey,JSON.stringify({date:todayKey,counts:zekrCounts}));
+}
+function switchZekrTab(t){
+ zekrTab=t;
+ document.getElementById('tabMorning').className=t==='morning'?'btn primary':'btn secondary';
+ document.getElementById('tabEvening').className=t==='evening'?'btn primary':'btn secondary';
+ renderAzkar();
+}
+function renderAzkar(){
+ const arr=zekrTab==='evening'?eveningAzkar:morningAzkar;
+ document.getElementById('fullZekrList').innerHTML=arr.map((x,i)=>{
+  const k=`${zekrTab}-${i}`;
+  const cur=Math.min(x.c,+(zekrCounts[k]||0));
+  const d=cur>=x.c;
+  const statusText=d?'✓ تم':(x.c===3?`اضغط للعد: ${cur} / 3`:`التكرار: ${x.c} · ${cur} / ${x.c}`);
+  return `<button type="button" class="tile" style="width:100%;min-height:0;margin:5px 0;${d?'opacity:.75':''}" onclick="toggleZekr('${k}',${x.c})"><strong>${x.t}</strong><span>${statusText}</span></button>`;
+ }).join('');
+}
+function toggleZekr(k,target){
+ const cur=+(zekrCounts[k]||0);
+ zekrCounts[k]=cur>=target?0:cur+1;
+ saveAzkarProgress();
+ renderAzkar();
+}
+switchZekrTab(zekrTab);
+
+// Counter & vibration/audio tick
+let vibEnabled=localStorage.getItem('baseesVib')!=='off';
+function updateVibBtn(){
+ document.getElementById('vibToggleBtn').textContent=vibEnabled?'الاهتزاز: مفعّل':'الاهتزاز: مغلق';
+}
+function toggleVib(){
+ vibEnabled=!vibEnabled;
+ localStorage.setItem('baseesVib',vibEnabled?'on':'off');
+ updateVibBtn();
+}
+updateVibBtn();
+function playSoftTick(){
+ try{
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)return;
+  const ctx=new AudioCtx(), osc=ctx.createOscillator(), gain=ctx.createGain();
+  osc.type='sine'; osc.frequency.value=520; gain.gain.value=0.025;
+  osc.connect(gain); gain.connect(ctx.destination);
+  osc.start(); osc.stop(ctx.currentTime+0.035);
+ }catch(e){}
+}
+let count=+(localStorage.getItem('baseesZekrCount')||0);
+document.getElementById('counter').textContent=count;
+function setCounterPhrase(p){document.getElementById('counterZekrText').textContent=p}
+document.getElementById('countZekrBtn').onclick=()=>{
+ count++;
+ localStorage.setItem('baseesZekrCount',count);
+ document.getElementById('counter').textContent=count;
+ if(vibEnabled){
+  if(navigator.vibrate)navigator.vibrate(18);
+  playSoftTick();
+ }
+};
+document.getElementById('resetZekrBtn').onclick=()=>{count=0;localStorage.setItem('baseesZekrCount',0);document.getElementById('counter').textContent=0};
+
+let stepsData=JSON.parse(localStorage.getItem('baseesStepsDaily')||'null');
+if(!stepsData||stepsData.date!==todayKey){
+ stepsData={date:todayKey,count:0,goal:5000,celebrated:false};
+ localStorage.setItem('baseesStepsDaily',JSON.stringify(stepsData));
+}
+let stepsVal=Math.min(5000,Math.max(0,+(stepsData.count||0)));
+const stepsGoal=5000;
+let goalReachedShown=!!stepsData.celebrated;
+function renderSteps(){
+ document.getElementById('stepsCount').textContent=stepsVal.toLocaleString('en-US');
+ document.getElementById('stepsGoalLabel').textContent=stepsGoal.toLocaleString('en-US');
+ const pct=Math.min(100,Math.round((stepsVal/stepsGoal)*100));
+ document.getElementById('stepsBar').style.width=pct+'%';
+ const msgEl=document.getElementById('stepsGoalMsg');
+ if(stepsVal>=stepsGoal){goalReachedShown=true;if(msgEl)msgEl.style.display='block';}
+ else{if(msgEl)msgEl.style.display='none';}
+ localStorage.setItem('baseesStepsDaily',JSON.stringify({date:todayKey,count:stepsVal,goal:stepsGoal,celebrated:goalReachedShown}));
+}
+function changeSteps(d){stepsVal=Math.min(5000,Math.max(0,stepsVal+d));renderSteps()}
+
+let lastStepTime = 0;
+let lastMag = null;
+let motionAttached = false;
+
+function handleMotionStep(event) {
+  const acc = event.acceleration && (event.acceleration.x !== null || event.acceleration.y !== null || event.acceleration.z !== null)
+    ? event.acceleration
+    : event.accelerationIncludingGravity;
+  if (!acc) return;
+
+  const x = acc.x || 0, y = acc.y || 0, z = acc.z || 0;
+  const mag = Math.sqrt(x * x + y * y + z * z);
+
+  if (lastMag !== null) {
+    const delta = Math.abs(mag - lastMag);
+    const nowMs = Date.now();
+    if (delta > 1.8 && nowMs - lastStepTime > 320) {
+      lastStepTime = nowMs;
+      changeSteps(1);
+    }
+  }
+  lastMag = mag;
+}
+
+function startAutoSteps() {
+  if (motionAttached || typeof window === 'undefined' || !('DeviceMotionEvent' in window)) return;
+  if (typeof DeviceMotionEvent.requestPermission === 'function') {
+    const unlock = async () => {
+      try {
+        const perm = await DeviceMotionEvent.requestPermission();
+        if (perm === 'granted' && !motionAttached) {
+          window.addEventListener('devicemotion', handleMotionStep, true);
+          motionAttached = true;
+        }
+      } catch (e) {}
+      document.removeEventListener('touchstart', unlock);
+      document.removeEventListener('click', unlock);
+    };
+    document.addEventListener('touchstart', unlock, { once: true });
+    document.addEventListener('click', unlock, { once: true });
+  } else {
+    window.addEventListener('devicemotion', handleMotionStep, true);
+    motionAttached = true;
+  }
+}
+
+startAutoSteps();
+
+renderSteps();
+
+const diaryEl=document.getElementById('diaryInput');
+diaryEl.value=localStorage.getItem('baseesDiary')||'';
+diaryEl.addEventListener('input',()=>{localStorage.setItem('baseesDiary',diaryEl.value);document.getElementById('diaryStatus').textContent='تم الحفظ تلقائيًا ✓'});
+function saveDiaryNow(){localStorage.setItem('baseesDiary',diaryEl.value);showToast('تم حفظ يومياتك 🤍')}
+
+const palettes={
+ lavender:{purple:'#8061a8',lav:'#eee7f7',hdr:'linear-gradient(135deg,#6f548f,#9b80b8)'},
+ mint:{purple:'#3f8f82',lav:'#e3f3f0',hdr:'linear-gradient(135deg,#3a7d73,#66a89d)'},
+ rose:{purple:'#a85c7b',lav:'#f7e6ed',hdr:'linear-gradient(135deg,#944d6a,#c47d99)'},
+ sand:{purple:'#9c7844',lav:'#f5ede0',hdr:'linear-gradient(135deg,#876639,#b8925b)'}
+};
+function setPalette(name){
+ const p=palettes[name]||palettes.lavender;
+ document.documentElement.style.setProperty('--purple',p.purple);
+ document.documentElement.style.setProperty('--lav',p.lav);
+ const hdr=document.querySelector('header');
+ if(hdr)hdr.style.background=p.hdr;
+ try{localStorage.setItem('baseesPalette',name)}catch(e){}
+}
+setPalette(localStorage.getItem('baseesPalette')||'lavender');
+
+function copyAppInvite(){
+ const txt='بصيص 💫🌚🤍 — كل يوم بداية';
+ if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>{
+  document.getElementById('shareAppStatus').textContent='تم نسخ نص الدعوة ✓';
+  showToast('تم نسخ الدعوة 🤍');
+ });
+}
+
+setTimeout(()=>{
+ const sp=document.getElementById('splashScreen');
+ if(sp)sp.classList.add('hide');
+}, 2200);
+</script>
+<script>
+// تسجيل التطبيق للعمل دون إنترنت بعد أول زيارة على رابط HTTPS.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW registration failed:', err));
+  });
+}
+</script>
+</body>
+</html>
