@@ -1,928 +1,854 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<script>
-window.showPanel = function(id){
-  try{
-    document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
-    var el = document.getElementById(id);
-    if(el) el.classList.add('active');
-    document.querySelectorAll('.nav').forEach(function(n){ n.classList.toggle('active', n.dataset.panel === id); });
-    var hdr = document.querySelector('header');
-    if(hdr) hdr.style.display = id === 'home' ? '' : 'none';
-    window.scrollTo(0, 0);
-  }catch(e){}
-};
-
-window.applyPalette = function(key){
-  try{
-    var palettes = {
-      lavender: {bg:'#f4f1fa', card:'#ffffff', accent:'#7c5dfa', muted:'#6b657d'},
-      mint:     {bg:'#eef7f4', card:'#ffffff', accent:'#2d8a6e', muted:'#546e66'},
-      rose:     {bg:'#fdf2f4', card:'#ffffff', accent:'#c85a7c', muted:'#7a5a64'},
-      sand:     {bg:'#faf5ec', card:'#ffffff', accent:'#b47b38', muted:'#736655'},
-      night:    {bg:'#eef3fa', card:'#ffffff', accent:'#3b66a6', muted:'#56657a'},
-      berry:    {bg:'#f7eff6', card:'#ffffff', accent:'#8c3f73', muted:'#6e5566'}
-    };
-    var p = palettes[key] || palettes.lavender;
-    var r = document.documentElement;
-    r.style.setProperty('--bg', p.bg);
-    r.style.setProperty('--card', p.card);
-    r.style.setProperty('--accent', p.accent);
-    r.style.setProperty('--muted', p.muted);
-    try{ localStorage.setItem('baseesPalette', key); }catch(e){}
-    if(typeof showToast === 'function') showToast('تم تغيير ألوان التطبيق');
-  }catch(e){}
-};
-
-document.addEventListener('DOMContentLoaded', function(){
-  try{
-    var savedPal = localStorage.getItem('baseesPalette');
-    if(savedPal && typeof window.applyPalette === 'function') window.applyPalette(savedPal);
-  }catch(e){}
-});
-</script>
-
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#8061a8">
-<meta name="description" content="بصيص — رسائل هادية، تحديات يومية، أذكار ومساحة ليومياتك.">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png" type="image/png">
-<link rel="apple-touch-icon" href="icon-192.png">
-<title>بصيص 💫🌚🤍 — كل يوم بداية</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بصيص — كل يوم نور جديد</title>
 <style>
-:root{--bg:#f7f4fb;--ink:#30263c;--muted:#82788d;--purple:#8061a8;--lav:#eee7f7;--pink:#f8e9ef;--gold:#e8c98b;--white:#fff;--line:#eee8f2}
-*{box-sizing:border-box}body{margin:0;background:
-  radial-gradient(circle at 22% 14%, rgba(255,214,170,.48), transparent 35%),
-  linear-gradient(180deg,#cde6e2 0%,#e9e2f2 52%,#d6e8dc 100%);
-  font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
-.phone{max-width:440px;min-height:100vh;margin:auto;background:
-  linear-gradient(180deg, rgba(251,249,252,.58) 0%, rgba(246,249,248,.68) 55%, rgba(232,244,237,.78) 100%),
-  url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 440 900'%3E%3Cdefs%3E%3ClinearGradient id='sky' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23b9dcd8'/%3E%3Cstop offset='48%25' stop-color='%23f4e3dc'/%3E%3Cstop offset='100%25' stop-color='%23c5e1cf'/%3E%3C/linearGradient%3E%3ClinearGradient id='lake' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%239ec9c9'/%3E%3Cstop offset='100%25' stop-color='%2379aba8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='440' height='900' fill='url(%23sky)'/%3E%3Ccircle cx='95' cy='150' r='54' fill='%23ffd8a8' opacity='.85'/%3E%3Cpath d='M0 490 Q115 415 235 480 T440 455 L440 900 L0 900 Z' fill='%239ec2b0' opacity='.75'/%3E%3Cpath d='M0 570 Q150 520 300 575 T440 555 L440 900 L0 900 Z' fill='url(%23lake)' opacity='.78'/%3E%3Cpath d='M0 680 Q130 620 260 675 T440 650 L440 900 L0 900 Z' fill='%236c9e87' opacity='.82'/%3E%3C/svg%3E") center/cover no-repeat;
-  box-shadow:0 0 40px #49315b14;position:relative;padding-bottom:88px;overflow:hidden}
-header{padding:10px 20px 14px;background:linear-gradient(135deg,#6f548f,#9b80b8);color:white;border-radius:0 0 28px 28px;position:relative}
-.top{display:flex;justify-content:space-between;align-items:center}
-.avatar{width:46px;height:46px;border-radius:50%;background:#ffffff26;border:1px solid rgba(255,255,255,.35);display:grid;place-items:center;font-size:22px;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;box-shadow:0 4px 14px rgba(0,0,0,.12)}
-.greeting{font-size:20px;font-weight:bold;margin-top:20px}.sub{font-size:12px;opacity:.85;margin-top:5px}
-main{padding:11px 15px}.section-head{display:flex;justify-content:space-between;align-items:center;margin:8px 3px 12px}.section-head h2{font-size:16px;margin:0}.small{font-size:11px;color:var(--muted)}
-.card{background:white;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 7px 20px #4b32600b;margin-bottom:15px}
-.message-card{background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(251,247,255,.92));position:relative;overflow:hidden}
-.challenge-card{background:linear-gradient(145deg,#fff,#f9f4ff);position:relative;overflow:hidden}
-.pill{display:inline-block;background:var(--lav);color:#70548f;border-radius:20px;padding:6px 10px;font-size:11px}
-.msg-title{font-size:19px;font-weight:bold;margin:14px 0 10px}.msg{font-size:14px;line-height:2.05;color:#554a60;min-height:110px}
-.actions{display:flex;gap:9px;margin-top:14px;flex-wrap:wrap}.btn{touch-action:manipulation;-webkit-tap-highlight-color:transparent;border:0;border-radius:13px;padding:11px 14px;font-family:inherit;font-size:12px;cursor:pointer}.primary{background:var(--purple);color:white}.secondary{background:#f1ebf7;color:#70548f}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.tile{background:white;border:1px solid var(--line);border-radius:17px;padding:15px;min-height:96px;text-align:right;cursor:pointer;color:var(--ink)}.tile .emoji{font-size:22px}.tile strong{display:block;font-size:13px;margin-top:9px}.tile span{display:block;font-size:11px;color:var(--muted);margin-top:4px}
-.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(440px,100%);height:72px;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;padding-bottom:env(safe-area-inset-bottom);z-index:3}.nav{border:0;background:none;color:#8b8095;font:10px Tahoma;cursor:pointer}.nav b{display:block;font-size:20px;margin-bottom:4px}.nav.active{color:#765994}
-.panel{display:none;opacity:0;transform:translateY(6px);transition:opacity .22s ease,transform .22s ease}.panel.active{display:block;opacity:1;transform:translateY(0)}
-.note{font-size:11px;line-height:1.8;color:#81758c;background:#f7f2fa;border-radius:13px;padding:11px;margin-top:12px}
-.back{background:none;border:0;color:#765994;font:12px Tahoma;cursor:pointer;padding:0;margin-bottom:12px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.progress{height:8px;background:#eee8f3;border-radius:10px;overflow:hidden;margin-top:10px}.progress i{display:block;width:0%;height:100%;background:linear-gradient(90deg,#9275b1,#d2b6e5);border-radius:10px}
-textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:13px;padding:12px;font:13px Tahoma}
-textarea{resize:vertical;min-height:90px}
-.task-item{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:14px;background:#fcfaff;margin-top:8px}
-.task-item.done{opacity:.72;text-decoration:line-through}
-.praise{margin-top:12px;padding:12px;border-radius:14px;background:#e8f4ff;color:#1f588a;font-weight:bold;text-align:center;display:none}
-@media(min-width:500px){body{padding:20px 0}.phone{border-radius:28px;min-height:850px}.bottom{bottom:20px;border-radius:0 0 28px 28px}}
-body.dark{--bg:#17131d;--ink:#f1eaf7;--muted:#b8adbf;--purple:#a98acb;--lav:#34283f;--pink:#3c2937;--white:#211b29;--line:#3a3043;background:#15121a;color:var(--ink)}
-body.dark .card,body.dark .tile,body.dark .task-item{background:#292232;border-color:#40364a;color:var(--ink)}
-body.dark .message-card,body.dark .challenge-card{background:linear-gradient(145deg,#292232,#30263a)}
-body.dark .msg{color:#e0d6e8}
-body.dark .small,body.dark .tile span{color:#b8adbf}
-body.dark .bottom{background:#211b29;border-color:#40364a}
-body.dark .nav{color:#b8adbf}body.dark .nav.active{color:#d6b9f2}
-body.dark .secondary{background:#40334d;color:#eadcf7}
-body.dark .note{background:#342a3e;color:#d8c8e8}
-body.dark textarea,body.dark input[type=text]{background:#292232;color:#f1eaf7;border-color:#40364a}
+:root{
+  --bg:#f7f4fb;--ink:#30263c;--muted:#82788d;--purple:#8061a8;
+  --lav:#eee7f7;--pink:#f8e9ef;--gold:#e8c98b;--white:#fff;--line:#eee8f2;
+  --card-bg:#ffffff;--page-grad:linear-gradient(180deg,#f4eef9 0,#fbf9fc 45%,#f7f4fb 100%);
+  --msg-grad:linear-gradient(145deg,#fff,#fbf7ff);--msg-ink:#554a60;--nav-bg:#fff
+}
+body.dark{
+  --bg:#181320;--ink:#f3edf9;--muted:#b2a5c2;--purple:#a584d1;
+  --lav:#2d223c;--pink:#382433;--gold:#e8c98b;--white:#221a2e;--line:#352947;
+  --card-bg:#221a2e;--page-grad:linear-gradient(180deg,#15101d 0,#1d1628 50%,#181320 100%);
+  --msg-grad:linear-gradient(145deg,#251c33,#1e1629);--msg-ink:#e3d9ee;--nav-bg:#1c1527
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page-grad);font-family:Tahoma,Arial,sans-serif;color:var(--ink)}
+.phone{max-width:440px;min-height:100vh;margin:auto;background:var(--bg);box-shadow:0 0 40px #49315b14;position:relative;padding-bottom:88px;overflow-x:hidden}
+header{padding:18px 20px 16px;background:linear-gradient(135deg,#6f548f,#9b80b8);color:white;border-radius:0 0 28px 28px}
+body.dark header{background:linear-gradient(135deg,#3f2d59,#644b85)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.avatar{width:38px;height:38px;border-radius:50%;background:#ffffff26;display:grid;place-items:center;font-size:19px;flex:0 0 auto}
+.mode-btn{border:1px solid #ffffff45;background:#ffffff22;color:#fff;border-radius:999px;padding:6px 12px;font:11px Tahoma;cursor:pointer;touch-action:manipulation}
+.greeting{font-size:19px;font-weight:bold;margin-top:2px}
+.sub{font-size:12px;opacity:.9;margin-top:4px}
+main{padding:16px 16px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:10px 3px 10px}
+.section-head h2{font-size:16px;margin:0}
+.small{font-size:11px;color:var(--muted)}
+.card{background:var(--card-bg);border:1px solid var(--line);border-radius:20px;padding:17px;box-shadow:0 7px 20px #4b32600b;margin-bottom:14px}
+.message-card{background:var(--msg-grad);position:relative;overflow:hidden}
 
-.splash{display:none!important}
-.toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:#30263c;color:#fff;padding:10px 16px;border-radius:14px;font-size:12px;z-index:60;opacity:0;pointer-events:none;transition:opacity .25s ease}
-.toast.show{opacity:1}
+.pill{display:inline-block;background:var(--lav);color:var(--purple);border-radius:20px;padding:5px 10px;font-size:11px}
+.msg-title{font-size:18px;font-weight:bold;margin:12px 0 8px}
+.msg{font-size:14px;line-height:2.05;color:var(--msg-ink);min-height:92px;white-space:pre-line}
+.actions{display:flex;gap:8px;margin-top:13px;flex-wrap:wrap}
+.btn{touch-action:manipulation;-webkit-tap-highlight-color:transparent;border:0;border-radius:13px;padding:10px 13px;font-family:inherit;font-size:12px;cursor:pointer}
+.primary{background:var(--purple);color:white}
+.secondary{background:var(--lav);color:var(--ink)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--card-bg);border:1px solid var(--line);border-radius:17px;padding:14px;min-height:92px;text-align:right;cursor:pointer;color:var(--ink)}
+.tile .emoji{font-size:21px}
+.tile strong{display:block;font-size:13px;margin-top:8px}
+.tile span{display:block;font-size:11px;color:var(--muted);margin-top:4px;line-height:1.6}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(440px,100%);height:70px;background:var(--nav-bg);border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;padding-bottom:env(safe-area-inset-bottom);z-index:3}
+.nav{border:0;background:none;color:var(--muted);font:11px Tahoma;cursor:pointer}
+.nav b{display:block;font-size:19px;margin-bottom:3px}
+.nav.active{color:var(--purple)}
+.panel{display:none}
+.panel.active{display:block}
+.back{background:none;border:0;color:var(--purple);font:12px Tahoma;cursor:pointer;padding:0;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+textarea,input[type="date"],input[type="text"]{width:100%;border:1px solid var(--line);border-radius:13px;padding:11px;font:13px Tahoma;color:var(--ink);background:var(--card-bg)}
+textarea{resize:vertical;min-height:88px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tab{flex:1;border:1px solid var(--line);background:var(--card-bg);color:var(--ink);border-radius:12px;padding:9px;font:12px Tahoma;cursor:pointer}
+.tab.active{background:var(--purple);color:#fff;border-color:var(--purple)}
+.day-strip{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.day-chip{border:1px solid var(--line);background:var(--card-bg);color:var(--muted);border-radius:11px;padding:6px 10px;font:11px Tahoma;cursor:pointer;flex:0 0 auto}
+.day-chip.active{background:var(--purple);color:#fff;border-color:var(--purple)}
+.zekr-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.zekr-tab{border:1px solid var(--line);background:var(--card-bg);color:var(--ink);border-radius:14px;padding:10px 8px;font:12px Tahoma;cursor:pointer;text-align:center;transition:.2s}
+.zekr-tab.active{background:var(--purple);color:#fff;border-color:var(--purple);font-weight:bold}
+.zekr-progress-wrap{background:var(--lav);border-radius:999px;height:8px;overflow:hidden;margin:10px 0 6px}
+.zekr-progress-bar{height:100%;background:var(--purple);border-radius:999px;width:0%;transition:width .25s ease}
+.azkar-item{width:100%;background:var(--card-bg);border:1px solid var(--line);border-radius:18px;padding:14px;margin:8px 0;text-align:right;cursor:pointer;color:var(--ink);transition:.18s}
+.azkar-item:active{transform:scale(.985)}
+.azkar-item.done{opacity:.65;background:var(--lav)}
+.azkar-text{font-size:13.5px;line-height:2;color:var(--ink);margin-bottom:10px}
+.azkar-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.count-badge{background:var(--purple);color:#fff;border-radius:999px;padding:4px 12px;font-size:12px;font-weight:bold}
+.count-badge.done{background:#4e7466}
+.tasbeeh-ring{width:136px;height:136px;margin:14px auto;border-radius:50%;background:radial-gradient(circle at 35% 30%,var(--lav),var(--card-bg));border:3px solid var(--purple);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 10px 24px #4b326018;transition:.15s;user-select:none}
+.tasbeeh-ring:active{transform:scale(.95)}
+.tasbeeh-num{font-size:36px;font-weight:bold;color:var(--purple);line-height:1.1}
+.tasbeeh-sub{font-size:11px;color:var(--muted);margin-top:4px}
+.phrase-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.phrase-chip{border:1px solid var(--line);background:var(--lav);color:var(--ink);border-radius:12px;padding:9px 10px;font:12px Tahoma;cursor:pointer;text-align:center}
+.phrase-chip.active{background:var(--purple);color:#fff;border-color:var(--purple)}
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#30263c;color:#fff;padding:9px 16px;border-radius:999px;font-size:12px;z-index:40;display:none}
+@media(min-width:500px){body{padding:20px 0}.phone{border-radius:28px;min-height:820px}.bottom{bottom:20px;border-radius:0 0 28px 28px}}
 </style>
-<script>
-window.showChallengePraise = function(msg){
-  try{
-    var phrases = [
-      'أحسنتِ! خطوة صغيرة النهاردة بتصنع فرق كبير بكرة 🤍',
-      'فخورة بيكِ إنك أنجزتِ التحدي ده، كمّلي على نفس النور ✨',
-      'برافو عليكِ! كل مرة بتثبتي لنفسك إنك قدّها 🌸',
-      'إنجاز جميل النهاردة، خدي نفس وابتسمي لنفسك 💛',
-      'ممتازة! استمري، الخطوات الهادية هي اللي بتدوم 🌿'
-    ];
-    var box = document.getElementById('challengePraise');
-    if(!box){
-      var chPanel = document.getElementById('challenges') || document.getElementById('challenge');
-      if(chPanel){
-        box = document.createElement('div');
-        box.id = 'challengePraise';
-        box.className = 'card small';
-        box.style.marginTop = '12px';
-        chPanel.appendChild(box);
-      }
-    }
-    if(box){
-      box.textContent = msg || phrases[Math.floor(Math.random() * phrases.length)];
-      box.style.display = 'block';
-    }
-    if(typeof showToast === 'function') showToast('أحسنتِ! تم إنجاز التحدي 🤍');
-  }catch(e){}
-};
-</script>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#6f548f">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="icons/icon-192.png">
 </head>
 <body>
-<div class="toast" id="toastBox"></div>
 <div class="phone">
-<header>
- <div class="top" style="justify-content:flex-end;align-items:flex-start;min-height:46px">
-  <button type="button" class="avatar" id="themeToggleBtn" onclick="toggleTheme()" aria-label="تغيير مظهر التطبيق">☀️</button>
- </div>
- <div class="greeting" style="margin-top:-38px;padding-left:56px;font-size:20px;line-height:1.3">أهلاً بيك في بصيص 🤍</div>
- <div class="sub" style="margin-top:6px">خد نفس… يمكن رسالة النهارده تكون نورك الصغير.</div>
-</header>
-<main>
- <section id="home" class="panel active">
-  <div class="card message-card">
-   <div class="row" style="margin-bottom:10px"><span class="pill" id="dayPill">رسالة اليوم</span></div>
-   <div class="small" id="baseesForYou" style="margin-bottom:10px;line-height:1.7;color:var(--muted)"></div>
-   <div class="msg-title" id="msgTitle">رسالة اليوم</div>
-   <div class="msg" id="msgText"></div>
-   <div class="actions">
-    <button class="btn primary" id="saveBtn">♡ احفظ الرسالة</button>
-    <button class="btn secondary" id="shareBtn" onclick="shareMessage()">مشاركة</button>
-   </div>
-  </div>
- </section>
-
- <section id="sections" class="panel">
-  <div class="section-head"><h2>كل أقسام بصيص 🤍</h2><span class="small">اختار القسم اللي تحبه</span></div>
-  <div class="grid">
-   <button class="tile" onclick="showPanel('todayStep')"><div class="emoji">🌱</div><strong>خطوة النهارده</strong><span>كل إنجاز كبير بدأ بخطوة صغيرة.</span></button>
-   <button class="tile" onclick="showPanel('maybeDifferent')"><div class="emoji">🦋</div><strong>يمكن المرة دي غير</strong><span>تحدي مختلف كل يوم لنفسك</span></button>
-   <button class="tile" onclick="showPanel('mood')"><div class="emoji">💗</div><strong>أنا محتاج إيه؟</strong><span>رسالة حسب إحساسك</span></button>
-   <button class="tile" onclick="showPanel('zekr')"><div class="emoji">🌙</div><strong>ركن الذكر</strong><span>أذكار الصباح والمساء</span></button>
-   <button class="tile" onclick="showPanel('steps')"><div class="emoji">👣</div><strong>كل خطوة بصيص</strong><span>خطوتك وهدفك</span></button>
-   <button class="tile" onclick="showPanel('diary')"><div class="emoji">📖</div><strong>يومياتي</strong><span>مساحة ليك وحدك</span></button>
-   <button class="tile" onclick="showPanel('colors')"><div class="emoji">🎨</div><strong>ألوان التطبيق</strong><span>أكثر من لون للتطبيق من جوا</span></button>
-   <button class="tile" onclick="showPanel('rating')"><div class="emoji">⭐</div><strong>رأيك يهمنا</strong><span>قيّم بصيص واقترح علينا</span></button>
-   <button class="tile" onclick="showPanel('shareApp')"><div class="emoji">📤</div><strong>مشاركة التطبيق</strong><span>ابعت بصيص للي تحبهم</span></button>
-  </div>
-  
-     
+  <header>
+    <div class="top">
+      <div class="greeting">أهلاً بيك في بصيص 🤍</div>
+      <button class="avatar" type="button" id="modeToggleBtn" onclick="toggleDarkMode()" aria-label="تبديل الوضع الليلي والنهاري" style="border:0;cursor:pointer;color:#fff;touch-action:manipulation">☀️</button>
     </div>
-    <div class="actions" style="margin:0">
-     
-     
-    </div>
-   </div>
-    مرة واحدة أو استخدم ربط سريع محلي للتجربة:</div>
-    
-     <button type="button" class="btn secondary" onclick="demoGoogleConnect()">ربط سريع محلي</button>
-    </div>
-   </div>
-  </div>
- </section>
+    <div class="sub">خد نفس… يمكن رسالة النهارده تكون نورك الصغير.</div>
+  </header>
 
- <section id="colors" class="panel">
-  <button class="back" onclick="showPanel('sections')">→ رجوع للأقسام</button>
-  <div class="section-head"><h2>ألوان التطبيق 🎨</h2><span class="small">اختار اللون اللي يريح عينك</span></div>
-  <div class="card">
-   <div class="msg-title">باقات الألوان الداخلية</div>
-   <div class="small" style="margin-bottom:12px;line-height:1.8">التغيير يطبق فورًا على الهيدر، الخلفية، الأزرار، الشارات، وشريط الخطوات.</div>
-   <div class="grid" id="paletteGrid">
-    <button type="button" class="tile" data-palette="lavender" onclick="setPalette('lavender')"><div class="emoji">💜</div><strong>لافندر بصيص</strong><span>بنفسجي هادئ وعتبة ليلية</span></button>
-    <button type="button" class="tile" data-palette="mint" onclick="setPalette('mint')"><div class="emoji">🌿</div><strong>نعناعي هادي</strong><span>أخضر مريح للعين</span></button>
-    <button type="button" class="tile" data-palette="rose" onclick="setPalette('rose')"><div class="emoji">🌸</div><strong>وردي دافئ</strong><span>لمسة ناعمة ومشرقة</span></button>
-    <button type="button" class="tile" data-palette="sand" onclick="setPalette('sand')"><div class="emoji">✨</div><strong>رملي ذهبي</strong><span>دفء الصحراء والضوء</span></button>
-    <button type="button" class="tile" data-palette="ocean" onclick="setPalette('ocean')"><div class="emoji">🌊</div><strong>أزرق ليلي</strong><span>سكون البحر وانعكاس النور</span></button>
-    <button type="button" class="tile" data-palette="plum" onclick="setPalette('plum')"><div class="emoji">🌌</div><strong>توتي عميق</strong><span>تباين غني وأنيق</span></button>
-   </div>
-  </div>
- </section>
+  <main>
+    <section id="home" class="panel active">
+      <div class="section-head">
+        <h2>رسالة اليوم</h2>
+      </div>
+      <div class="card message-card">
+        <div class="msg-title" id="msgTitle"></div>
+        <div class="msg" id="msgText"></div>
+        <div class="actions">
+          <button class="btn primary" type="button" id="saveBtn">♡ احفظ الرسالة</button>
+          <button class="btn secondary" type="button" id="shareBtn">مشاركة ↗</button>
+        </div>
+      </div>
+    </section>
 
- <section id="todayStep" class="panel">
-  <button class="back" onclick="showPanel('home')">→ رجوع للرئيسية</button>
-  <div class="section-head"><h2>خطوة النهارده 🌱</h2><span class="small">كل إنجاز كبير بدأ بخطوة صغيرة.</span></div>
-  <div class="card">
-   <div class="actions" style="margin-top:0">
-    <button class="btn primary" data-scope="daily" onclick="switchScope('daily')">يومية</button>
-    <button class="btn secondary" data-scope="weekly" onclick="switchScope('weekly')">أسبوعية</button>
-    <button class="btn secondary" data-scope="monthly" onclick="switchScope('monthly')">شهرية</button>
-   </div>
-   <div class="actions">
-    <input type="text" id="newTaskInput" placeholder="اكتب مهمة جديدة...">
-    <button class="btn primary" onclick="addTask()">إضافة</button>
-   </div>
-   <div id="taskList"></div>
-   <div class="praise" id="praiseBanner">برافو يبطل 💙</div>
-  </div>
- </section>
+    <section id="sections" class="panel">
+      <div class="section-head"><h2>الأقسام</h2><span class="small">اختار اللي محتاجه</span></div>
+      <div class="grid">
+        <button class="tile" type="button" onclick="showPanel('mood')"><div class="emoji">💗</div><strong>أنا محتاج إيه؟</strong><span>رسالة حسب إحساسك</span></button>
+        <button class="tile" type="button" onclick="showPanel('zekr')"><div class="emoji">🌙</div><strong>ركن الذكر</strong><span>أذكار الصباح والمساء + السبحة</span></button>
+        <button class="tile" type="button" onclick="showPanel('future')"><div class="emoji">💌</div><strong>رسالة لنفسي في المستقبل</strong><span>رسالة بتاريخ مستحق</span></button>
+        <button class="tile" type="button" onclick="showPanel('diary')"><div class="emoji">📖</div><strong>يومياتي</strong><span>مساحة ليك وحدك</span></button>
+        <button class="tile" type="button" onclick="shareApp()"><div class="emoji">📤</div><strong>مشاركة التطبيق</strong><span>ابعت بصيص للي تحبهم</span></button>
+        <button class="tile" type="button" onclick="showPanel('feedback')"><div class="emoji">⭐</div><strong>رأيك يهمنا</strong><span>قيّم بصيص واقترح علينا</span></button>
+        <button class="tile" type="button" onclick="showPanel('colors')"><div class="emoji">🎨</div><strong>الألوان</strong><span>غيّر مزاج الواجهة</span></button>
+      </div>
+    </section>
 
- <section id="maybeDifferent" class="panel">
-  <button class="back" onclick="showPanel('home')">→ رجوع للرئيسية</button>
-  <div class="section-head"><h2>يمكن المرة دي غير 🦋</h2><span class="small" id="challengeStreak">0 / 31 منجز</span></div>
-  <div class="card challenge-card">
-   <span class="pill">🌱 تحدي النهارده</span>
-   <div class="msg-title" id="challengeTitle"></div>
-   <div class="msg" id="challengeDesc" style="min-height:auto"></div>
-   <div class="actions">
-    <button class="btn secondary" onclick="acceptChallenge()">قبلت التحدي</button>
-    <button class="btn primary" onclick="completeChallenge()">أنجزت التحدي</button>
-   </div>
-   <div class="note" id="challengeStatus"></div>
-   <div class="praise" id="challengePraise"></div>
-  </div>
-  <div class="card">
-   <div class="msg-title">ختام الشهر</div>
-   <div class="small" style="line-height:1.9">«30 يوم عدّوا… يمكن المرة دي غير، ويمكن إنت اللي بقيت غير للأحسن.» 🤍</div>
-  </div>
- </section>
+    <section id="mood" class="panel">
+      <button class="back" type="button" onclick="showPanel('sections')">→ رجوع للأقسام</button>
+      <div class="section-head"><h2>أنا محتاج إيه؟</h2></div>
+      <div class="grid">
+        <button class="tile" type="button" onclick="moodMsg('تشجيع','إنت مش محتاج تكون جاهز 100٪ عشان تبدأ. خد أول خطوة، والباقي هيتضح في الطريق.')">🔥<strong>تشجيع</strong><span>محتاج دفعة</span></button>
+        <button class="tile" type="button" onclick="moodMsg('طمأنينة','مش لازم تفهم كل حاجة دلوقتي. اهدى، وخد يومك خطوة خطوة.')">🤍<strong>طمأنينة</strong><span>محتاج أهدى</span></button>
+        <button class="tile" type="button" onclick="moodMsg('أمل','مش معنى إن الطريق اتأخر إن الحلم انتهى. يمكن أجمل أيامك في طريقها ليك.')">🌈<strong>أمل</strong><span>حاسس إن مفيش أمل</span></button>
+        <button class="tile" type="button" onclick="moodMsg('قوة','افتكر كل مرة وقعت فيها وقومت. جواك قوة يمكن إنت نفسك نسيتها.')">🌱<strong>قوة</strong><span>حاسس إني ضعيف</span></button>
+      </div>
+      <div class="card" id="moodResult" style="display:none;margin-top:12px">
+        <span class="pill" id="moodTitle"></span>
+        <div class="msg" id="moodText" style="margin-top:10px;min-height:0"></div>
+      </div>
+    </section>
 
- <section id="mood" class="panel">
-  <button class="back" onclick="showPanel('home')">→ رجوع للرئيسية</button><div class="section-head"><h2>أنا محتاج إيه؟</h2></div>
-  <div class="grid">
-   <button class="tile" onclick="moodMsg('تشجيع','إنت مش محتاج تكون جاهز 100٪ عشان تبدأ. خد أول خطوة، والباقي هيتضح في الطريق.')">🔥<strong>تشجيع</strong><span>محتاج دفعة</span></button>
-   <button class="tile" onclick="moodMsg('طمأنينة','مش لازم تفهم كل حاجة دلوقتي. اهدى، وخد يومك خطوة خطوة.')">🤍<strong>طمأنينة</strong><span>محتاج أهدى</span></button>
-   <button class="tile" onclick="moodMsg('أمل','مش معنى إن الطريق اتأخر إن الحلم انتهى. يمكن أجمل أيامك في طريقها ليك.')">🌈<strong>أمل</strong><span>حاسس إن مفيش أمل</span></button>
-   <button class="tile" onclick="moodMsg('قوة','افتكر كل مرة وقعت فيها وقومت. جواك قوة يمكن إنت نفسك نسيتها.')">🌱<strong>قوة</strong><span>حاسس إني ضعيف</span></button>
-  </div>
-  <div class="card" id="moodResult" style="display:none;margin-top:14px"><span class="pill" id="moodTitle"></span><div class="msg" id="moodText" style="margin-top:12px"></div></div>
- </section>
+    <section id="zekr" class="panel">
+      <button class="back" type="button" onclick="showPanel('sections')">→ رجوع للأقسام</button>
+      <div class="section-head">
+        <h2>ركن الذكر</h2>
+        <span class="small" id="zekrSummaryLabel">0 / 0 مكتمل</span>
+      </div>
 
- <section id="zekr" class="panel">
-  <button class="back" onclick="showPanel('home')">→ رجوع للرئيسية</button><div class="section-head"><h2>ركن الذكر</h2><span class="small">أذكار الصباح والمساء</span></div>
-  <div class="card">
-   <div class="actions" style="margin-top:0">
-    <button type="button" class="btn primary" id="tabMorning" onclick="switchZekrTab('morning')">أذكار الصباح</button>
-    <button type="button" class="btn secondary" id="tabEvening" onclick="switchZekrTab('evening')">أذكار المساء</button>
-   </div>
-   <div id="fullZekrList" style="margin-top:12px"></div>
-  </div>
-  <div class="card" style="text-align:center">
-   <div style="font-size:30px">🌿</div>
-   <div class="msg-title" id="counterZekrText">الحمد لله</div>
-   <div class="actions" style="justify-content:center;margin-top:8px">
-    <button type="button" class="btn secondary" onclick="setCounterPhrase('الحمد لله')">الحمد لله</button>
-    <button type="button" class="btn secondary" onclick="setCounterPhrase('سبحان الله')">سبحان الله</button>
-    <button type="button" class="btn secondary" onclick="setCounterPhrase('الله أكبر')">الله أكبر</button>
-    <button type="button" class="btn secondary" onclick="setCounterPhrase('أستغفر الله')">أستغفر الله</button>
-    <button type="button" class="btn secondary" onclick="setCounterPhrase('لا حول ولا قوة إلا بالله')">لا حول ولا قوة إلا بالله</button>
-    <button type="button" class="btn secondary" onclick="setCounterPhrase('لا إله إلا الله')">لا إله إلا الله</button>
-   </div>
-   <div class="small" style="margin-top:10px">عدّاد تسبيح</div>
-   <div style="font-size:38px;margin:18px" id="counter">0</div>
-   <button type="button" class="btn primary" id="countZekrBtn" onclick="window.incrementZekr && window.incrementZekr()">سبّح</button>
-   <button type="button" class="btn secondary" id="resetZekrBtn" onclick="window.resetZekr && window.resetZekr()">تصفير</button>
-   <button type="button" class="btn secondary" id="vibToggleBtn" onclick="toggleVib()">الاهتزاز: مفعّل</button>
-  </div>
- </section>
+      <div class="zekr-tabs" role="tablist">
+        <button class="zekr-tab" type="button" id="tabMorning" onclick="switchAzkarTab('morning')">☀️ الصباح</button>
+        <button class="zekr-tab active" type="button" id="tabEvening" onclick="switchAzkarTab('evening')">🌙 المساء</button>
+        <button class="zekr-tab" type="button" id="tabTasbeeh" onclick="switchAzkarTab('tasbeeh')">📿 السبحة</button>
+      </div>
 
- <section id="steps" class="panel">
-  <button class="back" onclick="showPanel('home')">→ رجوع للرئيسية</button><div class="section-head"><h2>كل خطوة بصيص</h2></div>
-  <div class="card">
-   <div class="row"><strong>هدفك النهارده</strong><span class="pill" id="stepsDatePill">يومي · 0 إلى 5,000</span></div>
-   <div style="font-size:30px;margin-top:14px"><span id="stepsCount">0</span> <span class="small">/ <span id="stepsGoalLabel">5,000</span> خطوة</span></div>
-   <div class="progress"><i id="stepsBar" style="width:0%"></i></div>
-   <div class="actions">
-    <button type="button" class="btn primary" onclick="changeSteps(250)">+250 خطوة</button>
-    <button type="button" class="btn secondary" onclick="changeSteps(50)">+50</button>
-    <button type="button" class="btn secondary" onclick="changeSteps(-100)">-100</button>
-    <button type="button" class="btn secondary" onclick="resetSteps()">تصفير</button>
-    <button type="button" class="btn secondary" id="autoStepsBtn" onclick="toggleAutoSteps()">العد التلقائي: مفعّل</button>
-   </div>
-   <div class="note" id="stepsSensorStatus">حالة الحساس: جاهز للتفعيل اليدوي أو التلقائي</div>
-   <div class="note" id="stepsGoalMsg" style="display:none;background:#e8f4ff;color:#1f588a;font-weight:bold;text-align:center">مبروك! وصلت لـ 5,000 خطوة النهارده 🤍 خطوة حلوة تفتخر بيها.</div>
-  </div>
- </section>
+      <div id="azkarView">
+        <div class="card" style="padding:14px">
+          <div class="row">
+            <strong id="azkarTitle">أذكار المساء</strong>
+            <div style="display:flex;gap:6px">
+              <button class="btn secondary" type="button" onclick="copyCurrentAzkar()">نسخ</button>
+              <button class="btn secondary" type="button" onclick="resetAzkarTab()">إعادة</button>
+            </div>
+          </div>
+          <div class="zekr-progress-wrap">
+            <div class="zekr-progress-bar" id="azkarProgressBar"></div>
+          </div>
+          <div class="small" id="azkarProgressText">اضغط على أي ذكر لتقليل عدده</div>
+        </div>
+        <div id="azkarList"></div>
+      </div>
 
- <section id="diary" class="panel">
-  <button class="back" onclick="showPanel('home')">→ رجوع للرئيسية</button><div class="section-head"><h2>مساحة ليك وحدك</h2></div>
-  <div class="card"><div class="msg-title">إيه أحلى حاجة حصلتلك النهارده؟</div><textarea id="diaryInput" placeholder="اكتب لنفسك..."></textarea><div class="row" style="margin-top:10px"><span class="small" id="diaryStatus">يُحفظ تلقائيًا</span><button class="btn primary" onclick="saveDiaryNow()">احفظ يومياتي</button></div></div>
- </section>
+      <div id="tasbeehView" style="display:none">
+        <div class="card" style="text-align:center">
+          <div class="row" style="margin-bottom:4px">
+            <strong>السبحة الإلكترونية</strong>
+            <button class="btn secondary" type="button" id="soundToggleBtn" onclick="toggleSound()">🔊 الصوت شغال</button>
+          </div>
+          <div class="msg-title" id="tasbeehPhrase" style="margin-top:8px">الله أكبر</div>
+          <div class="tasbeeh-ring" role="button" tabindex="0" onclick="tapTasbeeh()" aria-label="اضغط للتسبيح">
+            <div class="tasbeeh-num" id="tasbeehCount">0</div>
+            <div class="tasbeeh-sub">اضغط للعد</div>
+          </div>
+          <div class="actions" style="justify-content:center">
+            <button class="btn primary" type="button" onclick="tapTasbeeh()">سبّح</button>
+            <button class="btn secondary" type="button" onclick="resetTasbeeh()">تصفير</button>
+          </div>
+          <div class="phrase-grid" id="phraseGrid">
+            <button class="phrase-chip active" type="button" onclick="setTasbeeh('الله أكبر')">الله أكبر</button>
+            <button class="phrase-chip" type="button" onclick="setTasbeeh('سبحان الله')">سبحان الله</button>
+            <button class="phrase-chip" type="button" onclick="setTasbeeh('الحمد لله')">الحمد لله</button>
+            <button class="phrase-chip" type="button" onclick="setTasbeeh('لا إله إلا الله')">لا إله إلا الله</button>
+            <button class="phrase-chip" type="button" onclick="setTasbeeh('أستغفر الله وأتوب إليه')">الاستغفار</button>
+            <button class="phrase-chip" type="button" onclick="setTasbeeh('اللهم صل وسلم على نبينا محمد')">الصلاة على النبي ﷺ</button>
+          </div>
+        </div>
+      </div>
+    </section>
 
- <section id="rating" class="panel">
-  <button class="back" onclick="showPanel('home')">→ رجوع للرئيسية</button><div class="section-head"><h2>رأيك يهمنا ⭐</h2><span class="small">بصيص بيكبر برأيك</span></div>
-  <div class="card"><div class="msg-title">تقييمك للتطبيق</div><textarea id="ratingText" placeholder="اكتب رأيك أو اقتراحك هنا..."></textarea><button class="btn primary" style="margin-top:10px" onclick="showToast('شكرًا لرأيك 🤍')">احفظ تقييمي</button></div>
-  <div class="card">
-   <div class="msg-title">ألوان التطبيق 🎨</div>
-   <div class="small" style="margin-bottom:10px">اختار اللون اللي يريح عينك</div>
-   <div class="actions" style="margin-top:0">
-    <button type="button" class="btn primary" onclick="setPalette('lavender')">لافندر</button>
-    <button type="button" class="btn secondary" onclick="setPalette('mint')">نعناعي هادي</button>
-    <button type="button" class="btn secondary" onclick="setPalette('rose')">وردي دافئ</button>
-    <button type="button" class="btn secondary" onclick="setPalette('sand')">رملي ذهبي</button>
-   </div>
-  </div>
- </section>
+    <section id="future" class="panel">
+      <button class="back" type="button" onclick="showPanel('sections')">→ رجوع للأقسام</button>
+      <div class="section-head"><h2>رسالة لنفسي في المستقبل 💌</h2></div>
+      <div class="card">
+        <label class="small" for="futureDate">تاريخ ظهور الرسالة</label>
+        <input type="date" id="futureDate" style="margin:6px 0 10px">
+        <label class="small" for="futureText">نص الرسالة</label>
+        <textarea id="futureText" placeholder="اكتب رسالة لنفسك توصل في وقتها..."></textarea>
+        <button class="btn primary" type="button" style="margin-top:10px" onclick="saveFutureLetter()">احفظ الرسالة</button>
+      </div>
+      <div class="tabs">
+        <button class="tab active" id="tabArrived" type="button" onclick="switchFutureTab('arrived')">اللي وصلت</button>
+        <button class="tab" id="tabUpcoming" type="button" onclick="switchFutureTab('upcoming')">القادمة</button>
+      </div>
+      <div class="card" id="futureList"></div>
+    </section>
 
- <section id="shareApp" class="panel">
-  <button class="back" onclick="showPanel('home')">→ رجوع للرئيسية</button><div class="section-head"><h2>مشاركة التطبيق 📤</h2><span class="small">انشر النور</span></div>
-  <div class="card"><div class="msg" style="min-height:auto">«بصيص 💫🌚🤍 — كل يوم بداية. رسائل هادية، تحديات يومية، وأذكار في مكان واحد.»</div><div class="actions"><button class="btn primary" onclick="copyAppInvite()">نسخ النص</button></div><div class="note" id="shareAppStatus">جاهز للمشاركة 🤍</div></div>
- </section>
+    <section id="diary" class="panel">
+      <button class="back" type="button" onclick="showPanel('sections')">→ رجوع للأقسام</button>
+      <div class="section-head"><h2>يومياتي</h2></div>
+      <div class="card">
+        <div class="msg-title">إيه أحلى حاجة حصلتلك النهارده؟</div>
+        <textarea id="diaryInput" placeholder="اكتب لنفسك..."></textarea>
+        <button class="btn primary" type="button" style="margin-top:10px" onclick="saveDiary()">احفظ يومياتي</button>
+      </div>
+      <div class="card" id="diaryList"></div>
+    </section>
 
- <section id="saved" class="panel"><div class="section-head"><h2>رسائلي المفضلة</h2></div><div class="card" id="savedList"><div class="small">لسه ما حفظتش رسائل.</div></div></section>
-</main>
-<nav class="bottom">
- <button class="nav active" data-panel="home" onclick="showPanel('home')"><b>⌂</b>الرئيسية</button>
- <button class="nav" data-panel="sections" onclick="showPanel('sections')"><b>▦</b>الأقسام</button>
- <button class="nav" data-panel="saved" onclick="showPanel('saved')"><b>♡</b>المفضلة</button>
-</nav>
+    <section id="feedback" class="panel">
+      <button class="back" type="button" onclick="showPanel('sections')">→ رجوع للأقسام</button>
+      <div class="section-head"><h2>رأيك يهمنا ⭐</h2></div>
+      <div class="card">
+        <div class="msg-title">قيّم بصيص</div>
+        <div class="actions" id="ratingStars" style="margin-top:8px">
+          <button class="btn secondary" type="button" onclick="setRating(1)">★</button>
+          <button class="btn secondary" type="button" onclick="setRating(2)">★★</button>
+          <button class="btn secondary" type="button" onclick="setRating(3)">★★★</button>
+          <button class="btn secondary" type="button" onclick="setRating(4)">★★★★</button>
+          <button class="btn secondary" type="button" onclick="setRating(5)">★★★★★</button>
+        </div>
+        <div class="small" id="ratingLabel" style="margin-top:8px">لم يتم التقييم بعد</div>
+        <textarea id="feedbackInput" placeholder="اكتب اقتراحك أو ملاحظتك..." style="margin-top:12px"></textarea>
+        <button class="btn primary" type="button" style="margin-top:10px" onclick="saveFeedback()">إرسال الرأي</button>
+      </div>
+      <div class="card" id="feedbackList"></div>
+    </section>
+
+    <section id="colors" class="panel">
+      <button class="back" type="button" onclick="showPanel('sections')">→ رجوع للأقسام</button>
+      <div class="section-head"><h2>الألوان</h2></div>
+      <div class="card">
+        <div class="grid">
+          <button class="tile" type="button" onclick="setTheme('#6f548f','#9b80b8','#8061a8')">💜<strong>بنفسجي بصيص</strong><span>الافتراضي الهادئ</span></button>
+          <button class="tile" type="button" onclick="setTheme('#4e7466','#7da293','#5c8475')">🌿<strong>أخضر هادي</strong><span>راحة وسكينة</span></button>
+          <button class="tile" type="button" onclick="setTheme('#8a5a6e','#b7869b','#9a677c')">🌸<strong>وردي ناعم</strong><span>دفء ولطف</span></button>
+          <button class="tile" type="button" onclick="setTheme('#566c8a','#8299b8','#637b9c')">🌊<strong>أزرق سماء</strong><span>صفاء ووضوح</span></button>
+          <button class="tile" type="button" onclick="setTheme('#9c733d','#c79e63','#a87e45')">🕯️<strong>ذهبي دافئ</strong><span>نور وخفة</span></button>
+          <button class="tile" type="button" onclick="setTheme('#3c6e71','#689fa2','#487f82')">🍃<strong>تركواز هادي</strong><span>نقاء واتزان</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="saved" class="panel">
+      <div class="section-head"><h2>المفضلة</h2></div>
+      <div class="card" id="savedList"></div>
+    </section>
+  </main>
+
+  <nav class="bottom">
+    <button class="nav active" data-panel="home" type="button" onclick="showPanel('home')"><b>⌂</b>الرئيسية</button>
+    <button class="nav" data-panel="sections" type="button" onclick="showPanel('sections')"><b>❖</b>الأقسام</button>
+    <button class="nav" data-panel="saved" type="button" onclick="showPanel('saved')"><b>♡</b>المفضلة</button>
+  </nav>
 </div>
 
+<div class="toast" id="toast"></div>
+
 <script>
-window.showPanel = function(id) {
-  try {
-    document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
-    var el = document.getElementById(id);
-    if (el) el.classList.add('active');
-    document.querySelectorAll('.nav').forEach(function(n){ n.classList.toggle('active', n.dataset.panel === id); });
-    var hdr = document.querySelector('header');
-    if (hdr) hdr.style.display = id === 'home' ? '' : 'none';
-    window.scrollTo(0, 0);
-  } catch (e) {}
+const STORAGE_KEY = 'basees_pwa_v6_state';
+const messages = {
+  1: ["بداية جديدة", "بداية شهر جديد، وبداية ليك.. متخليش اللي فات يحدد شكل اللي جاي، لسه قدامك فرص تبقى فيها أقرب لنفسك وللي بتتمناه. 🤍"],
+  2: ["وضع الطيران", "مش لازم ترد على كل ضغط أو مقارنة في دماغك؛ شوية فصلان بيرجعوا لك إشارتك. 🤍"],
+  3: ["سيب مكان للجديد", "مش لازم تعرف إيه اللي مستنيك، ولا إمتى هييجي.. بس متنساش تسيب للحياة فرصة تفاجئك بحاجة أجمل من توقعاتك. 🤍"],
+  4: ["السلم المكسور", "السلم المكسور مش معناه إن باقي السلم هيكون مكسور؛ مش كل خذلان أو تجربة تقيلة بتقفل الطريق، ولسه في فرصة جديدة. 🤍"],
+  5: ["مسودة مفتوحة", "لو السطر باظ، امسحه واكتب من غير ما تقفل الدفتر؛ لسه في مساحة للتعديل. 🤍"],
+  6: ["إشعار مؤجل", "مش كل حاجة تقيلة لازم تفتحها النهارده؛ حطها في «بعدين» وكمّل يومك بسلام. 🤍"],
+  7: ["متسيبش مزاجك يقودك", "لو سيبت دماغك لدوامة المزاج، هتفضل تتوه بين إحساس والتاني، لحد ما تنسى أنت كنت عايز توصل لفين. مش كل إحساس لازم تمشي وراه. 🤍"],
+  8: ["وسّع نظرتك", "مليار من البشر، ولسه عينيك واقفة عند شخص واحد؟ متختصرش الدنيا كلها في حد، يمكن في الحياة حاجات وأشخاص أجمل لسه مقابلتهمش. 🤍"],
+  9: ["متقارنش رحلتك بحد", "قصتك مختلفة، وظروفك مختلفة، وحتى خطواتك ليها توقيتها.. مش لازم توصل في نفس وقت غيرك، أنت مش بتعيش نفس الحكاية. 🤍"],
+  10: ["زاوية تانية", "لو الباب قفل من ناحية، جرب تلف حواليه؛ أحيانًا الحل بيكون في زاوية مكنتش في بالك. 🤍"],
+  11: ["لا تفقد الأمل", "لا تفقد الأمل، فما تأخر عنك قد يأتي في وقته الأجمل، وما زالت للحياة مفاجآت لم تعرفها بعد. 🤍"],
+  12: ["الصبر", "مش كل تأخير حرمان، ساعات ربنا بيأخر عنك حاجة لحد ما تبقى مستعد ليها. 🤍"],
+  13: ["الأمل بعد الخذلان", "متخافش، الجاي أكيد أجمل. ربنا قادر يكتبلك فرحة تنسيك طول فترة الانتظار، وعوض ملوش آخر؛ لأن النهايات بداية لحاجة أحلى. 🤍"],
+  14: ["مش نسخة من حد", "عارف إيه اللي بيميزك؟ إنك مش نسخة من حد، مميز بروحك وطريقتك وحكايتك وشكلك. ومهما حاولت تشبه حد غيرك، مش هتكون أجمل من كونك إنت. 🤍"],
+  15: ["افتخر بنفسك", "افتخر بنفسك حتى لو محدش لاحظ تعبك، إنت الوحيد اللي عارف كام مرة كنت تعبان وابتسمت، وكام مرة وقعت وقومت، وكام مرة فكرت تستسلم وكملت. وده يستاهل إنك تفخر بنفسك عشانه. 🤍"],
+  16: ["راحة البال", "مش لازم تحل كل حاجة النهارده، ومش لازم تفهم كل اللي بيحصل دلوقتي. اهدى شوية، خد نفس، وسيب بكرة لبكرة. مش كل حاجة محتاجة منك قلق، في حاجات محتاجة منك ثقة في ربنا وبس. 🤍"],
+  17: ["الرضا", "أوقات بنفضل نبص للحاجة اللي ناقصانا لدرجة إننا بننسى جمال الحاجات اللي ربنا رزقنا بيها. متخليش انتظارك لفرحة جديدة ينسيك فرحة موجودة بالفعل. 🤍"],
+  18: ["بدايات جديدة", "كل يوم جديد هو فرصة تانية ليك، فرصة تبدأ من جديد، وتصلح اللي فات، وتحاول توصل للي بتحلم بيه. يمكن النهارده يكون بداية لحاجة أجمل بكتير مما كنت بتتمنى. 🤍"],
+  19: ["الاستمرار", "أجمل انتصار مش إنك عمرك ما تقع، لأ، الأجمل إنك كل مرة تقع تلاقي جواك سبب يخليك تقوم وتكمل علشانه. 🤍"],
+  20: ["كلمة حلوة ليك", "بص، أيوه إنت! عايز أقولك إنك جميل أوي ومميز وكيوت، وفيك كل الصفات الحلوة، وضحكتك جميلة كمان على فكرة 😉🤍"],
+  21: ["الاحتواء", "أتمنى تيجي عليك أيام متحتاجش فيها تخبي زعلك ورا ضحكتك، وتلاقي فيها حد يفهمك من غير كلام، وتكون مرتاح ومطمن من قلبك. 🤍"],
+  22: ["يمكن المرة دي غير", "جرّب! حاول! يمكن المرة دي تختلف، ويمكن المحاولة اللي كنت خايف منها تفتحلك باب مكنتش تعرف إنه موجود. متحكمش على النتيجة قبل ما تشوفها، يمكن المرة دي غير. 🤍"],
+  23: ["كل واحد وليه وقته", "الساعة مش بتتأخر لمجرد إن عقاربها مش ماشية زي ساعة غيرها. متقيسش نجاحك بتوقيت حد تاني، إنت ليك وقتك وحكايتك. 🤍"],
+  24: ["خليك حنين على نفسك", "افتكر إنك مش مطالب تكون أحسن نسخة من نفسك كل يوم، ومش كل مرة تتعثر فيها تبقى فشلت. سامح نفسك على اللي معرفتش تعمله، وقدّرها على اللي حاولت فيه. ومتنساش إنك تستحق نفس الحنية اللي بتديها لكل الناس. 🤍"],
+  25: ["حلمك يستاهل تحاول عشانه", "تفتكر ممكن أوصل لحلمي وأبقى حاجة كبيرة؟ طب ما إنت بتحاول، خايف ليه؟ كمّل! متخليش خوفك من الطريق ينسيك إنت بدأت ليه. يمكن لسه موصلتش، بس طول ما إنت بتحاول، لسه في فرصة تحقق اللي بتتمناه. صدّق في نفسك ومتستسلمش. 🤍"],
+  26: ["قيمتك مش بتتحدد باللي سابك", "لما حد يشتري عربية من أحدث إصدار، وبعدها يسيبها، هل ده يقلل من قيمتها؟ أكيد لأ. وده ينطبق عليك برضه؛ الناس اللي خرجوا من حياتك مش دليل إن فيك حاجة ناقصة أو إنك مش كفاية. إنت لسه مميز، ولسه جواك حلو كتير. متخليش غيابهم يخليك تشوف نفسك أقل من قيمتك. 🤍"],
+  27: ["ارجع لربنا", "ساعات بتنشغل بالدنيا وتنسى نصيب قلبك من القرب من ربنا. جرب تقرب منه، احكيله اللي جواك، صلّي حتى لو مقصر، وادعي حتى لو مش عارف تقول إيه. متستناش تبقى أحسن عشان ترجع لربنا، ارجع لربنا عشان تبقى أحسن. باب ربنا مفتوح دايمًا. 🤍"],
+  28: ["لسه في أمل", "عارف إن في أوقات بتحس إن كل الأبواب اتقفلت، وإن اللي بتتمناه بقى بعيد؟ بس صدقني، مش معنى إنك مش شايف النور دلوقتي إنه مش موجود. لسه في فرص، ولسه في بدايات، ولسه ربنا قادر يغيّر كل حاجة في لحظة. متفقدش الأمل، يمكن أجمل أيامك في طريقها ليك. 🤍"],
+  29: ["ماضيك مش مستقبلك", "مش مهم كنت مين امبارح، ولا كام مرة غلطت أو اخترت الطريق الغلط. المهم إنت ناوي تبقى مين من النهارده. لسه عندك فرصة تتغير، تتعلم، وتبدأ من جديد. متحكمش على مستقبلك من أخطاء ماضيك. 🤍"],
+  30: ["حد لازم يقولك", "لو محدش قالك إنك جميل وكيوت ومميز، ومفيش منك اتنين على الكوكب، فأنا بقولك أهو! لا وكمان طلع عندك ضحكة جميلة! إيه الحلاوة دي كلها؟ 😉🤍 افتكر دايمًا إن وجودك في الدنيا لوحده حاجة مميزة. 🤍"],
+  31: ["لسه الحكاية مكملة", "وصلت لآخر يوم في الشهر، بس دي مش نهاية الحكاية. بص وراك وشوف عديت بإيه، وقد إيه حاولت وكملت رغم كل حاجة. افتخر بنفسك، واستقبل اللي جاي بقلب متفائل. لسه قدامك أيام كتير، ولسه عندك أحلام تستاهل تحاول عشانها. 🤍"],
 };
-</script>
-<script>
-try {
-const messages={
- 1:["بداية هادية","كل يوم جديد صفحة بيضاء، مش لازم تبدأ بسرعة، المهم تبدأ بصدق."],
- 2:["نور في الطريق","حتى لو الرؤية مش كاملة دلوقتي، خطوتك الصغيرة بتقرّبك من المكان الصح."],
- 3:["قيمة المحاولة","المحاولة في حد ذاتها شجاعة، والنتيجة بتيجي في وقتها."],
- 4:["هدوء القلب","متحملش نفسك فوق طاقتها، الهدوء قرار يومي."],
- 5:["نفس عميق","خد نفس عميق وافتكر إنك عدّيت أيام أصعب من دي."],
- 6:["أثر خفي","أفعالك الطيبة بتسيب أثر حتى لو ما شفتوش حالا."],
- 7:["ثقة في الله","اطمئن؛ اللي مكتوب ليك هيوصلك من غير ما تطحن نفسك."],
- 8:["فرحة صغيرة","دوّر على حاجة بسيطة تفرحك النهارده وعيشها كاملة."],
- 9:["تقدير الذات","متقارنش بدايتك بمنتصف طريق غيرك."],
- 10:["سعة الصدر","الكلام الثقيل يعدّي، والنية الصافية تبقى."],
- 11:["خطوة للأمام","مش مطلوب تخلص كل حاجة النهارده، كفاية تبدأ."],
- 12:["الصبر","مش كل تأخير حرمان، ساعات ربنا بيأخر عنك حاجة لحد ما تبقى مستعد ليها."],
- 13:["وضوح","الراحة بتيجي لما تسيب اللي مش بإيدك."],
- 14:["امتنان","اشكر ربنا على التفاصيل اللي بقيت تاخدها كأنها عادية."],
- 15:["افتخر بنفسك","افتخر بنفسك حتى لو محدش لاحظ تعبك، إنت الوحيد اللي عارف كام مرة كنت تعبان وابتسمت."],
- 16:["مساحة لنفسك","من حقك ترتاح وتفصل من غير إحساس بالذنب."],
- 17:["بصيص أمل","في كل يوم في حاجة صغيرة بتقولك: لسه في خير."],
- 18:["مرونة","اللي بيتكسر بسهولة مش زي اللي بيتني نفسه ويعدّي."],
- 19:["نضج","فهمك لنفسك النهارده أعمق من امبارح."],
- 20:["سكينة","سيب الأمور تهدى شوية قبل ما تحكم عليها."],
- 21:["استمرار","الاستمرار البسيط يكسب دايمًا على الحماس المؤقت."],
- 22:["كلمة طيبة","ابدأ يومك بكلمة حلوة لنفسك."],
- 23:["توازن","لا إهمال يضيعك ولا قسوة تكسر نفسك."],
- 24:["خليك حنين على نفسك","افتكر إنك مش مطالب تكون أحسن نسخة من نفسك كل يوم، ومش كل مرة تتعثر فيها تبقى فشلت."],
- 25:["إشراقة جديدة","اليوم ده ليه رسالته المختلفة، استقبله بقلب مفتوح."],
- 26:["خفة","خفّف عن كتفك شوية، مش كل حاجة محتاجة قلق."],
- 27:["إيمان بالخطوة","الخطوة اللي بتاخدها النهارده بتفتح باب بكرة."],
- 28:["صفاء","نقّي يومك من الضوضاء وركّز في اللي يهمك."],
- 29:["رجاء","لسه في مساحة للتغيير والرضا."],
- 30:["تمام الشهر","اللي فات علّمك، واللي جاي أوسع بإذن الله."],
- 31:["ختام خفيف","اقفل يومك بامتنان وابدأ اللي بعده بخفة."]
+
+const azkarData = {
+  morning: [
+    { text: "أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.", count: 1 },
+    { text: "اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور.", count: 1 },
+    { text: "أصبحنا على فطرة الإسلام، وعلى كلمة الإخلاص، وعلى دين نبينا محمد ﷺ، وعلى ملة أبينا إبراهيم حنيفًا مسلمًا وما كان من المشركين.", count: 1 },
+    { text: "سيد الاستغفار: اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي، وأبوء بذنبي فاغفر لي فإنه لا يغفر الذنوب إلا أنت.", count: 1 },
+    { text: "رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا.", count: 3 },
+    { text: "بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.", count: 3 },
+    { text: "سبحان الله وبحمده، عدد خلقه، ورضا نفسه، وزنة عرشه، ومداد كلماته.", count: 3 },
+    { text: "اللهم إني أسألك العفو والعافية في الدنيا والآخرة.", count: 1 },
+    { text: "يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله، ولا تكلني إلى نفسي طرفة عين.", count: 1 },
+    { text: "لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.", count: 100 },
+    { text: "سبحان الله وبحمده.", count: 100 }
+  ],
+  evening: [
+    { text: "أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.", count: 1 },
+    { text: "اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير.", count: 1 },
+    { text: "أمسينا على فطرة الإسلام، وعلى كلمة الإخلاص، وعلى دين نبينا محمد ﷺ، وعلى ملة أبينا إبراهيم حنيفًا مسلمًا وما كان من المشركين.", count: 1 },
+    { text: "سيد الاستغفار: اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك علي، وأبوء بذنبي فاغفر لي فإنه لا يغفر الذنوب إلا أنت.", count: 1 },
+    { text: "رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا.", count: 3 },
+    { text: "بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم.", count: 3 },
+    { text: "أعوذ بكلمات الله التامات من شر ما خلق.", count: 3 },
+    { text: "اللهم إني أسألك العفو والعافية في الدنيا والآخرة.", count: 1 },
+    { text: "حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم.", count: 7 },
+    { text: "اللهم صل وسلم على نبينا محمد.", count: 10 },
+    { text: "سبحان الله وبحمده.", count: 100 }
+  ]
 };
-const challenges=[
- ["ابتسم لنفسك","بص في المراية وابتسم لنفسك، حتى لو يومك مش أحسن حاجة."],
- ["كوباية مياه أول اليوم","اشرب كوباية مياه أول ما تصحى وقبل ما تمسك الموبايل."],
- ["رسالة حلوة","ابعت رسالة لشخص غايب عنك وقوله إنه واحشك."],
- ["ساعة من غير موبايل","اقضي ساعة كاملة بعيد عن الموبايل واعمل حاجة بتحبها."],
- ["افتكر نعمة","اكتب نعمة في حياتك عمرك ما فكرت تشكر ربنا عليها."],
- ["جرب حاجة جديدة","اعمل حاجة عمرك ما جربتها قبل كده، حتى لو أكلة سهلة أو طريق مختلف."],
- ["سامح نفسك","افتكر غلطة قديمة، وقول لنفسك: أنا اتعلمت ومش لازم أفضل أعاقب نفسي."],
- ["ساعد حد","اعمل حاجة حلوة لحد من غير ما تستنى مقابل."],
- ["وقت هادي","اقعد 10 دقايق في هدوء، من غير دوشة ولا مشتتات، وخد نفس عميق 5 مرات."],
- ["افرح نفسك","هات لنفسك حاجة بسيطة بتحبها أو اشرب مشروبك المفضل بهدوء."],
- ["ارجع لحلم قديم","اكتب حلم كنت نفسك تحققه ولسه مستسلمتش ليه."],
- ["كلمة طيبة","امدح شخص بصدق وقوله حاجة حلوة فيه."],
- ["غيّر روتينك","غيّر حاجة صغيرة في يومك واعملها بطريقة مختلفة."],
- ["اكتب لنفسك","اكتب لنفسك رسالة تقراها بعد شهر."],
- ["اتعلم حاجة","اتعلم معلومة جديدة تمامًا وشاركها مع حد."],
- ["رتّب ركنك","رتّب مكان صغير حواليك وخليه مريح ليك."],
- ["يوم بلا مقارنة","متقارنش حياتك بحد النهارده، ركّز في طريقك وبس."],
- ["قول شكرًا","اشكر شخص كان ليه أثر حلو في حياتك."],
- ["خطوة شجاعة","اعمل خطوة صغيرة تجاه حاجة خايف تبدأها."],
- ["احتفل بنفسك","اكتب 3 حاجات قدرت تعملها وفخور بنفسك بسببها."],
- ["يوم من غير شكوى","حاول تلاحظ الحاجات الحلوة بدل التركيز على اللي مضايقك."],
- ["ارجع للطبيعة","اقعد شوية في الشمس أو وسط الزرع واستمتع باللحظة."],
- ["مفاجأة حلوة","فاجئ حد بتحبه بحاجة بسيطة."],
- ["اتكلم مع نفسك بحب","طول اليوم اختار كلمات لطيفة بدل جلد الذات."],
- ["حاجة بتأجلها","خلّص حاجة صغيرة بقالك فترة بتتهرب منها أو بتأجلها."],
- ["نضّف قلبك","اكتب حاجة مضايقاك، وفكر إيه اللي ممكن يساعدك تتجاوزها."],
- ["فضّي مساحة","امسح 10 صور أو تطبيقات مش محتاجها على موبايلك."],
- ["قول لأ بهدوء","اعتذر عن حاجة واحدة بتستنزف طاقتك أو مش مريحاك."],
- ["اصنع ذكرى","صوّر لحظة حلوة النهارده واحتفظ بيها."],
- ["اقفل الشهر بامتنان","بص وراك واكتب أكتر حاجة اتعلمتها من الشهر ده في سطر."],
- ["بداية جديدة","اكتب كلمة واحدة توصف إحساسك دلوقتي وأنت بتبدأ شهر جديد."]
-];
-const morningAzkar=[
- {t:"آية الكرسي (البقرة: 255)",c:1},
- {t:"المعوّذات: الإخلاص والفلق والناس",c:3},
- {t:"أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير",c:1},
- {t:"اللهم بك أصبحنا، وبك أمسينا، وبك نحيا، وبك نموت، وإليك النشور",c:1},
- {t:"اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليّ، وأبوء بذنبي فاغفر لي فإنه لا يغفر الذنوب إلا أنت",c:1},
- {t:"اللهم إني أصبحت أُشهدك وأُشهد حملة عرشك، وملائكتك وجميع خلقك، أنك أنت الله لا إله إلا أنت وحدك لا شريك لك، وأن محمدًا عبدك ورسولك",c:4},
- {t:"اللهم ما أصبح بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر",c:1},
- {t:"اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت",c:3},
- {t:"حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم",c:7},
- {t:"بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم",c:3},
- {t:"رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا",c:3},
- {t:"يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله ولا تكلني إلى نفسي طرفة عين",c:1},
- {t:"سبحان الله وبحمده: عدد خلقه، ورضا نفسه، وزنة عرشه، ومداد كلماته",c:3},
- {t:"لا حول ولا قوة إلا بالله",c:10},
- {t:"لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير",c:10},
- {t:"سبحان الله وبحمده",c:100}
-];
-const eveningAzkar=[
- {t:"آية الكرسي (البقرة: 255)",c:1},
- {t:"المعوّذات: الإخلاص والفلق والناس",c:3},
- {t:"أمسينا وأمسى الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير",c:1},
- {t:"اللهم بك أمسينا، وبك أصبحنا، وبك نحيا، وبك نموت، وإليك المصير",c:1},
- {t:"اللهم أنت ربي لا إله إلا أنت، خلقتني وأنا عبدك، وأنا على عهدك ووعدك ما استطعت، أعوذ بك من شر ما صنعت، أبوء لك بنعمتك عليّ، وأبوء بذنبي فاغفر لي فإنه لا يغفر الذنوب إلا أنت",c:1},
- {t:"اللهم إني أمسيت أُشهدك وأُشهد حملة عرشك، وملائكتك وجميع خلقك، أنك أنت الله لا إله إلا أنت وحدك لا شريك لك، وأن محمدًا عبدك ورسولك",c:4},
- {t:"اللهم ما أمسى بي من نعمة أو بأحد من خلقك فمنك وحدك لا شريك لك، فلك الحمد ولك الشكر",c:1},
- {t:"اللهم عافني في بدني، اللهم عافني في سمعي، اللهم عافني في بصري، لا إله إلا أنت",c:3},
- {t:"حسبي الله لا إله إلا هو عليه توكلت وهو رب العرش العظيم",c:7},
- {t:"أعوذ بكلمات الله التامات من شر ما خلق",c:3},
- {t:"بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم",c:3},
- {t:"رضيت بالله ربًا، وبالإسلام دينًا، وبمحمد ﷺ نبيًا",c:3},
- {t:"يا حي يا قيوم برحمتك أستغيث، أصلح لي شأني كله ولا تكلني إلى نفسي طرفة عين",c:1},
- {t:"لا حول ولا قوة إلا بالله",c:10},
- {t:"لا إله إلا الله",c:10},
- {t:"سبحان الله وبحمده",c:100},
- {t:"اللهم صل وسلم على نبينا محمد",c:10}
-];
 
-function safeGet(key, fallback){
- try{const v=localStorage.getItem(key);return v===null?fallback:v;}catch(e){return fallback;}
-}
-function safeSet(key, val){
- try{localStorage.setItem(key, val);}catch(e){}
-}
+const defaultState = {
+  saved: [],
+  future: [],
+  diary: [],
+  whispers: [],
+  rating: 0,
+  feedback: [],
+  tasbeehPhrase: "الله أكبر",
+  tasbeehCount: 0,
+  soundOn: true,
+  darkMode: false,
+  azkarProgress: {},
+  motionSteps: 0,
+  lastLocation: null,
+  theme: { h1: "#6f548f", h2: "#9b80b8", p: "#8061a8" }
+};
 
-const now=new Date(), today=now.getDate();
-const todayKey=`${now.getFullYear()}-${now.getMonth()+1}-${now.getDate()}`;
-const allMessagesList=Object.keys(messages).map(k=>({day:+k,title:messages[k][0],text:messages[k][1]}));
-function getDayIndex(d){
- const dayOfMonth = (d && typeof d.getDate === 'function') ? d.getDate() : (new Date()).getDate();
- const idx = (dayOfMonth - 1) % allMessagesList.length;
- return Math.max(0, Math.min(allMessagesList.length - 1, idx));
-}
-const activeMsgIdx=getDayIndex(today);
-function contentFor(d){
- const item=allMessagesList[activeMsgIdx]||allMessagesList[0];
- return [item.title,item.text];
-}`,String(nextIdx));
- safeSet('baseesLastMsgDate',todayKey);
- safeSet('baseesLastMsgIdx',String(nextIdx));
- location.reload();
-}
+let state = loadState();
+let currentDay = Math.min(31, Math.max(1, new Date().getDate()));
+let azkarTab = new Date().getHours() >= 15 || new Date().getHours() < 4 ? "evening" : "morning";
+let futureTab = "arrived";
 
-function renderDay(d){
- const item=allMessagesList[activeMsgIdx]||allMessagesList[0];
- document.getElementById('msgTitle').textContent=item.title;
- document.getElementById('msgText').textContent=item.text;
- const pill=document.getElementById('dayPill');
- if(pill)pill.textContent=`رسالة اليوم · ${now.getDate()}/${now.getMonth()+1}`;
- document.getElementById('saveBtn').dataset.day=activeMsgIdx+1;
+function loadState(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return JSON.parse(JSON.stringify(defaultState));
+    const parsed = JSON.parse(raw);
+    return Object.assign(JSON.parse(JSON.stringify(defaultState)), parsed, {
+      theme: Object.assign({}, defaultState.theme, parsed.theme || {})
+    });
+  }catch(e){
+    return JSON.parse(JSON.stringify(defaultState));
+  }
 }
-renderDay(today);
-
-function showToast(msg){
- const t=document.getElementById('toastBox');
- if(!t)return;
- t.textContent=msg; t.classList.add('show');
- setTimeout(()=>t.classList.remove('show'),2000);
+function persist(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }catch(e){}
+}
+function toast(msg){
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.style.display = "block";
+  clearTimeout(toast._t);
+  toast._t = setTimeout(()=>{ el.style.display = "none"; }, 2000);
 }
 function showPanel(id){
- document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('.nav').forEach(function(n){n.classList.toggle('active',n.dataset.panel===id);});
- const hdr=document.querySelector('header');
- if(hdr)hdr.style.display=id==='home'?'':'none';
- window.scrollTo(0,0);
+  document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  document.querySelectorAll(".nav").forEach(n=>n.classList.toggle("active", n.dataset.panel===id));
+  if(id==="saved") renderSaved();
+  if(id==="future") renderFuture();
+  if(id==="diary") renderDiary();
+  if(id==="feedback") renderFeedback();
+  if(id==="zekr") renderAzkar();
+  window.scrollTo(0,0);
 }
-function setTheme(mode){
- document.body.classList.toggle('dark',mode==='dark');
- safeSet('baseesTheme',mode);
- const t=document.getElementById('themeToggleBtn');
- if(t)t.textContent=mode==='dark'?'🌙':'☀️';
-}
-function toggleTheme(){const next=document.body.classList.contains('dark')?'light':'dark';setTheme(next);if(next==='light')setPalette(safeGet('baseesPalette','lavender'));document.getElementById('toastBox').classList.remove('show');else document.body.style.background='';}
-setTheme(safeGet('baseesTheme','light'));
 
-let savedDays=[];
-try{savedDays=JSON.parse(safeGet('baseesSavedDays','[]'));}catch(e){savedDays=[];}
-function removeSavedDay(d){
- savedDays=savedDays.filter(x=>x!==d);
- safeSet('baseesSavedDays',JSON.stringify(savedDays));
- renderSaved();
- const saveBtn=document.getElementById('saveBtn');
- if(saveBtn && +saveBtn.dataset.day===d){saveBtn.textContent='♡ احفظ الرسالة';}
- showToast('تمت الإزالة من المفضلة');
+function toggleDarkMode(){
+  state.darkMode = !state.darkMode;
+  persist();
+  applyDarkMode();
 }
-function renderSaved(){
- const list=document.getElementById('savedList');
- if(!savedDays.length){list.innerHTML='<div class="small">لسه ما حفظتش رسائل.</div>';return;}
- list.innerHTML=savedDays.map(d=>{
-  const item=allMessagesList[(+d-1)]||allMessagesList[0];
-  return `<div style="padding:12px 0;border-bottom:1px solid #eee8f2;display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div><b>رسالة #${d} · ${item.title}</b><div class="small" style="line-height:1.8;margin-top:6px">${item.text}</div></div><button type="button" class="btn secondary" style="padding:6px 10px;font-size:11px;flex-shrink:0" onclick="removeSavedDay(${d})">إزالة</button></div>`;
- }).join('');
-}
-renderSaved();
-document.getElementById('saveBtn').onclick=()=>{
- const d=+document.getElementById('saveBtn').dataset.day;
- if(!savedDays.includes(d)){savedDays.push(d);safeSet('baseesSavedDays',JSON.stringify(savedDays));}
- renderSaved();
- document.getElementById('saveBtn').textContent='✓ اتحفظت';
- showToast('اتحفظت في المفضلة 🤍');
-};
-function shareMessage(){
- const text=`${document.getElementById('msgTitle').textContent} — بصيص\n${document.getElementById('msgText').textContent}`;
- if(navigator.share){navigator.share({title:'بصيص',text}).catch(()=>{})}
- else if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>showToast('تم نسخ الرسالة 🤍'))}
-}
-function moodMsg(t,m){document.getElementById('moodResult').style.display='block';document.getElementById('moodTitle').textContent=t;document.getElementById('moodText').textContent=m}
-
-let scope='daily';
-let tasks={daily:[],weekly:[],monthly:[]};
-try{tasks=JSON.parse(safeGet('baseesTasks','{"daily":[],"weekly":[],"monthly":[]}'));}catch(e){}
-function switchScope(s){scope=s;document.querySelectorAll('[data-scope]').forEach(b=>b.className=b.dataset.scope===s?'btn primary':'btn secondary');renderTasks()}
-function addTask(){const inp=document.getElementById('newTaskInput'),txt=inp.value.trim();if(!txt)return;tasks[scope].push({t:txt,done:false});inp.value='';safeSet('baseesTasks',JSON.stringify(tasks));renderTasks()}
-function toggleTask(i){tasks[scope][i].done=!tasks[scope][i].done;safeSet('baseesTasks',JSON.stringify(tasks));renderTasks()}
-function renderTasks(){
- const list=tasks[scope]||[],el=document.getElementById('taskList');
- el.innerHTML=list.length?list.map((x,i)=>`<div class="task-item ${x.done?'done':''}" onclick="toggleTask(${i})" style="cursor:pointer"><input type="checkbox" ${x.done?'checked':''} onclick="event.stopPropagation();toggleTask(${i})"><span>${x.t}</span></div>`).join(''):'<div class="small" style="margin-top:10px">لا توجد مهام بعد.</div>';
- document.getElementById('praiseBanner').style.display=(list.length>0&&list.every(x=>x.done))?'block':'none';
-}
-renderTasks();
-
-const chIdx=(today-1)%challenges.length;
-const challengePraises=[
- "عاش يا بطل! خطوة صغيرة النهارده بتفرق جدًا 🤍",
- "برافو عليك! كملت التحدي وده يثبت إنك قدها ✨",
- "الله ينور! التزامك الهادئ ده هو سر التغيير 🌱",
- "ممتاز! كل تحدي بتخلصه بيفتحلك بصيص جديد 🦋",
- "فخورين بيك! كمل بنفس الهدوء والجمال ده 💙"
-];
-let chState={accepted:[],done:[]};
-try{chState=JSON.parse(safeGet('baseesChallenges','{"accepted":[],"done":[]}'));}catch(e){}
-function renderChallenge(justCompleted=false){
- const [t,d]=challenges[chIdx];
- document.getElementById('challengeTitle').textContent=t;
- document.getElementById('challengeDesc').textContent=d;
- document.getElementById('challengeStreak').textContent=`${chState.done.length} / 31 منجز`;
- const done=chState.done.includes(chIdx);
- document.getElementById('challengeStatus').textContent=done?'تم إنجاز تحدي اليوم 🤍':(chState.accepted.includes(chIdx)?'تم قبول التحدي':'اضغط قبلت التحدي للبدء.');
- const praiseEl=document.getElementById('challengePraise');
- if(praiseEl){
-  if(done){
-   const msg=challengePraises[chIdx%challengePraises.length];
-   praiseEl.textContent=msg;
-   praiseEl.style.display='block';
-   if(justCompleted)showToast(msg);
-  }else{
-   praiseEl.style.display='none';
-   praiseEl.textContent='';
+function applyDarkMode(){
+  document.body.classList.toggle("dark", !!state.darkMode);
+  const btn = document.getElementById("modeToggleBtn");
+  if(btn){
+    btn.textContent = state.darkMode ? "🌙" : "☀️";
+    btn.title = state.darkMode ? "الوضع النهاري" : "الوضع الليلي";
   }
- }
 }
-function acceptChallenge(){
- if(!chState.accepted.includes(chIdx))chState.accepted.push(chIdx);
- safeSet('baseesChallenges',JSON.stringify(chState));
- renderChallenge(false);
- showToast('تم قبول التحدي، يلا بينا 🌱');
-}
-function completeChallenge(){
- acceptChallenge();
- const wasDone=chState.done.includes(chIdx);
- if(!wasDone)chState.done.push(chIdx);
- safeSet('baseesChallenges',JSON.stringify(chState));
- renderChallenge(true);
-}
-renderChallenge(false);
 
-let zekrTab=new Date().getHours()>=16||new Date().getHours()<4?'evening':'morning';
-const zekrStorageKey='baseesAzkarProgress';
-let zekrSaved=null;
-try{zekrSaved=JSON.parse(safeGet(zekrStorageKey,'null'));}catch(e){zekrSaved=null;}
-if(!zekrSaved||zekrSaved.date!==todayKey){
- zekrSaved={date:todayKey,counts:{}};
- safeSet(zekrStorageKey,JSON.stringify(zekrSaved));
+function renderDayStrip(){}
+function renderDay(d){
+  currentDay = d;
+  const m = messages[d];
+  const saveBtn = document.getElementById("saveBtn");
+  const shareBtn = document.getElementById("shareBtn");
+  if(!m){
+    document.getElementById("msgTitle").textContent = "";
+    document.getElementById("msgText").textContent = "";
+    saveBtn.disabled = true;
+    saveBtn.textContent = "♡ احفظ الرسالة";
+    shareBtn.disabled = true;
+  }else{
+    document.getElementById("msgTitle").textContent = m[0];
+    document.getElementById("msgText").textContent = m[1];
+    const isSaved = state.saved.some(x=>x.day===d);
+    saveBtn.disabled = false;
+    saveBtn.textContent = isSaved ? "✓ محفوظة" : "♡ احفظ الرسالة";
+    shareBtn.disabled = false;
+  }
+  renderDayStrip();
 }
-let zekrCounts=zekrSaved.counts||{};
-function saveAzkarProgress(){safeSet(zekrStorageKey,JSON.stringify({date:todayKey,counts:zekrCounts}));}
-function switchZekrTab(t){
- zekrTab=t;
- document.getElementById('tabMorning').className=t==='morning'?'btn primary':'btn secondary';
- document.getElementById('tabEvening').className=t==='evening'?'btn primary':'btn secondary';
- renderAzkar();
+
+document.getElementById("saveBtn").onclick = ()=>{
+  const m = messages[currentDay];
+  if(!m) return;
+  const idx = state.saved.findIndex(x=>x.day===currentDay);
+  if(idx === -1){
+    state.saved.unshift({ day: currentDay, title: m[0], text: m[1] });
+    persist();
+    toast("اتحفظت في المفضلة 🤍");
+  }else{
+    toast("موجودة بالفعل في المفضلة");
+  }
+  renderDay(currentDay);
+};
+
+document.getElementById("shareBtn").onclick = async ()=>{
+  const m = messages[currentDay];
+  if(!m) return;
+  const text = `بصيص — ${m[0]}\n${m[1]}`;
+  if(navigator.share){
+    try{ await navigator.share({ title: "بصيص", text }); return; }catch(e){}
+  }
+  try{ await navigator.clipboard.writeText(text); toast("اتنسخت الرسالة للمشاركة"); }
+  catch(e){ toast(text); }
+};
+
+function renderSaved(){
+  const box = document.getElementById("savedList");
+  if(!state.saved.length){
+    box.innerHTML = '<div class="small">لسه ما حفظتش رسائل.</div>';
+    return;
+  }
+  box.innerHTML = state.saved.map((item,i)=>`
+    <div style="padding:10px 0;border-bottom:1px solid var(--line)">
+      <div class="row"><strong>اليوم ${item.day} · ${item.title}</strong><button class="btn secondary" type="button" onclick="removeSaved(${i})">حذف</button></div>
+      <div class="small" style="line-height:1.8;margin-top:5px">${item.text}</div>
+    </div>
+  `).join("");
+}
+function removeSaved(i){ state.saved.splice(i,1); persist(); renderSaved(); renderDay(currentDay); }
+
+function moodMsg(title, text){
+  document.getElementById("moodResult").style.display = "block";
+  document.getElementById("moodTitle").textContent = title;
+  document.getElementById("moodText").textContent = text;
+}
+
+function switchAzkarTab(tab){
+  azkarTab = tab;
+  document.getElementById("tabMorning").classList.toggle("active", tab==="morning");
+  document.getElementById("tabEvening").classList.toggle("active", tab==="evening");
+  document.getElementById("tabTasbeeh").classList.toggle("active", tab==="tasbeeh");
+  const isTasbeeh = tab === "tasbeeh";
+  document.getElementById("azkarView").style.display = isTasbeeh ? "none" : "block";
+  document.getElementById("tasbeehView").style.display = isTasbeeh ? "block" : "none";
+  if(isTasbeeh){
+    document.getElementById("zekrSummaryLabel").textContent = "المجموع: " + state.tasbeehCount;
+    updateTasbeehUI();
+  }else{
+    renderAzkar();
+  }
 }
 function renderAzkar(){
- const arr=zekrTab==='evening'?eveningAzkar:morningAzkar;
- document.getElementById('fullZekrList').innerHTML=arr.map((x,i)=>{
-  const k=`${zekrTab}-${i}`;
-  const cur=Math.min(x.c,+(zekrCounts[k]||0));
-  const d=cur>=x.c;
-  const statusText=d?'✓ تم':(x.c===3?`اضغط للعد: ${cur} / 3`:`التكرار: ${x.c} · ${cur} / ${x.c}`);
-  return `<button type="button" class="tile" style="width:100%;min-height:0;margin:5px 0;${d?'opacity:.75':''}" onclick="toggleZekr('${k}',${x.c})"><strong>${x.t}</strong><span>${statusText}</span></button>`;
- }).join('');
+  if(azkarTab === "tasbeeh"){ switchAzkarTab("tasbeeh"); return; }
+  const list = azkarData[azkarTab];
+  document.getElementById("azkarTitle").textContent = azkarTab==="morning" ? "أذكار الصباح" : "أذكار المساء";
+  let completed = 0;
+  const box = document.getElementById("azkarList");
+  box.innerHTML = list.map((item, idx)=>{
+    const key = azkarTab + "_" + idx;
+    const rem = state.azkarProgress[key] !== undefined ? state.azkarProgress[key] : item.count;
+    const done = rem <= 0;
+    if(done) completed++;
+    return `
+      <button class="azkar-item ${done ? 'done' : ''}" type="button" onclick="tapAzkar('${key}',${item.count})">
+        <div class="azkar-text">${item.text}</div>
+        <div class="azkar-meta">
+          <span class="pill">العدد المطلوب: ${item.count}</span>
+          <span class="count-badge ${done ? 'done' : ''}">${done ? "✓ مكتمل" : "المتبقي: " + rem}</span>
+        </div>
+      </button>
+    `;
+  }).join("");
+  const pct = Math.round((completed / list.length) * 100);
+  const bar = document.getElementById("azkarProgressBar");
+  if(bar) bar.style.width = pct + "%";
+  const progTxt = document.getElementById("azkarProgressText");
+  if(progTxt) progTxt.textContent = `أتممت ${completed} من ${list.length} أذكار (${pct}%)`;
+  const sumLbl = document.getElementById("zekrSummaryLabel");
+  if(sumLbl) sumLbl.textContent = `${completed} / ${list.length} مكتمل`;
 }
-function toggleZekr(k,target){
- const cur=+(zekrCounts[k]||0);
- zekrCounts[k]=cur>=target?0:cur+1;
- saveAzkarProgress();
- renderAzkar();
-}
-switchZekrTab(zekrTab);
-
-let vibEnabled=safeGet('baseesVib','on')!=='off';
-function updateVibBtn(){
- document.getElementById('vibToggleBtn').textContent=vibEnabled?'الاهتزاز: مفعّل':'الاهتزاز: مغلق';
-}
-function toggleVib(){
- vibEnabled=!vibEnabled;
- safeSet('baseesVib',vibEnabled?'on':'off');
- updateVibBtn();
-}
-updateVibBtn();
-function playSoftTick(){
- try{
-  const AudioCtx=window.AudioContext||window.webkitAudioContext;
-  if(!AudioCtx)return;
-  const ctx=new AudioCtx(), osc=ctx.createOscillator(), gain=ctx.createGain();
-  osc.type='sine'; osc.frequency.value=520; gain.gain.value=0.025;
-  osc.connect(gain); gain.connect(ctx.destination);
-  osc.start(); osc.stop(ctx.currentTime+0.035);
- }catch(e){}
-}
-let count=+(safeGet('baseesZekrCount','0'))||0;
-function getCounterEl(){return document.getElementById('counter');}
-function syncCounterUI(){
- const el=getCounterEl();
- if(el)el.textContent=String(count);
-}
-syncCounterUI();
-function setCounterPhrase(p){
- const el=document.getElementById('counterZekrText');
- if(el)el.textContent=p;
-}
-function incrementZekr(){
- count=(Number(count)||0)+1;
- safeSet('baseesZekrCount',String(count));
- syncCounterUI();
- if(vibEnabled){
-  if(navigator.vibrate)try{navigator.vibrate(18);}catch(e){}
-  playSoftTick();
- }
-}
-function resetZekr(){
- count=0;
- safeSet('baseesZekrCount','0');
- syncCounterUI();
- showToast('تم تصفير عدّاد التسبيح');
-}
-window.incrementZekr=incrementZekr;
-window.resetZekr=resetZekr;
-const countZekrBtn=document.getElementById('countZekrBtn');
-const resetZekrBtn=document.getElementById('resetZekrBtn');
-if(countZekrBtn){countZekrBtn.addEventListener('click',incrementZekr);}
-if(resetZekrBtn){resetZekrBtn.addEventListener('click',resetZekr);}
-
-let stepsData=null;
-try{stepsData=JSON.parse(safeGet('baseesStepsDaily','null'));}catch(e){stepsData=null;}
-if(!stepsData||stepsData.date!==todayKey){
- stepsData={date:todayKey,count:0,goal:5000,celebrated:false};
- safeSet('baseesStepsDaily',JSON.stringify(stepsData));
-}
-let stepsVal=Math.min(5000,Math.max(0,+(stepsData.count||0)||0));
-const stepsGoal=5000;
-let goalReachedShown=!!stepsData.celebrated;
-function renderSteps(){
- document.getElementById('stepsCount').textContent=stepsVal.toLocaleString('en-US');
- document.getElementById('stepsGoalLabel').textContent=stepsGoal.toLocaleString('en-US');
- const pct=Math.min(100,Math.round((stepsVal/stepsGoal)*100));
- document.getElementById('stepsBar').style.width=pct+'%';
- const msgEl=document.getElementById('stepsGoalMsg');
- if(stepsVal>=stepsGoal){goalReachedShown=true;if(msgEl)msgEl.style.display='block';}
- else{if(msgEl)msgEl.style.display='none';}
- safeSet('baseesStepsDaily',JSON.stringify({date:todayKey,count:stepsVal,goal:stepsGoal,celebrated:goalReachedShown}));
-}
-function changeSteps(d){stepsVal=Math.min(5000,Math.max(0,stepsVal+d));renderSteps();}
-function resetSteps(){stepsVal=0;goalReachedShown=false;renderSteps();showToast('تم تصفير الخطوات');}
-window.changeSteps=changeSteps;
-window.resetSteps=resetSteps;
-
-let lastStepTime=0;
-let lastMag=null;
-let motionAttached=false;
-let autoStepsEnabled=safeGet('baseesAutoSteps','true')!=='false';
-
-function setSensorStatus(msg){
- const el=document.getElementById('stepsSensorStatus');
- if(el)el.textContent='حالة الحساس: '+msg;
-}
-function updateAutoStepsBtn(){
- const btn=document.getElementById('autoStepsBtn');
- if(btn)btn.textContent=autoStepsEnabled?'العد التلقائي: مفعّل':'العد التلقائي: متوقف';
-}
-function handleMotionStep(event){
- if(!autoStepsEnabled)return;
- const acc=event.acceleration&&(event.acceleration.x!==null||event.acceleration.y!==null||event.acceleration.z!==null)
-  ?event.acceleration
-  :event.accelerationIncludingGravity;
- if(!acc)return;
- const x=acc.x||0,y=acc.y||0,z=acc.z||0;
- const mag=Math.sqrt(x*x+y*y+z*z);
- const threshold=event.acceleration&&event.acceleration.x!==null?1.35:2.1;
- if(lastMag!==null){
-  const delta=Math.abs(mag-lastMag);
-  const nowMs=Date.now();
-  if(delta>threshold&&nowMs-lastStepTime>340){
-   lastStepTime=nowMs;
-   changeSteps(1);
+function copyCurrentAzkar(){
+  const list = azkarData[azkarTab] || [];
+  const text = list.map((x,i)=>`${i+1}. ${x.text} (${x.count})`).join("\n");
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(()=>toast("تم نسخ الأذكار")).catch(()=>toast("تعذر النسخ"));
   }
- }
- lastMag=mag;
 }
-async function enableAutoSteps(userInitiated=false){
- if(typeof window==='undefined'||!('DeviceMotionEvent' in window)){
-  setSensorStatus('الجهاز لا يدعم حساس الحركة (استخدم الأزرار اليدوية)');
-  if(userInitiated)showToast('الجهاز لا يدعم حساس الحركة');
-  return;
- }
- if(typeof DeviceMotionEvent.requestPermission==='function'){
+function tapAzkar(key, maxCount){
+  const cur = state.azkarProgress[key] !== undefined ? state.azkarProgress[key] : maxCount;
+  if(cur > 0){
+    const next = cur - 1;
+    state.azkarProgress[key] = next;
+    persist();
+    playClick(next === 0);
+    renderAzkar();
+  }
+}
+function resetAzkarTab(){
+  azkarData[azkarTab].forEach((_, idx)=>{
+    delete state.azkarProgress[azkarTab + "_" + idx];
+  });
+  persist();
+  renderAzkar();
+  toast("تمت إعادة عدّاد الأذكار");
+}
+
+function playClick(isDone){
+  if(!state.soundOn) return;
   try{
-   const perm=await DeviceMotionEvent.requestPermission();
-   if(perm!=='granted'){
-    setSensorStatus('لم يتم منح إذن الحركة');
-    if(userInitiated)showToast('لم يتم منح إذن الحركة');
-    return;
-   }
-  }catch(e){
-   setSensorStatus('تعذر طلب إذن الحركة');
-   if(userInitiated)showToast('تعذر طلب إذن الحركة');
-   return;
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = isDone ? "triangle" : "sine";
+    osc.frequency.setValueAtTime(isDone ? 740 : 520, ctx.currentTime);
+    if(isDone) osc.frequency.exponentialRampToValueAtTime(980, ctx.currentTime + 0.16);
+    gain.gain.setValueAtTime(isDone ? 0.11 : 0.08, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + (isDone ? 0.22 : 0.08));
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(); osc.stop(ctx.currentTime + (isDone ? 0.24 : 0.09));
+  }catch(e){}
+}
+function toggleSound(){
+  state.soundOn = !state.soundOn;
+  persist();
+  updateTasbeehUI();
+}
+function setTasbeeh(phrase){
+  state.tasbeehPhrase = phrase;
+  state.tasbeehCount = 0;
+  persist();
+  updateTasbeehUI();
+}
+function tapTasbeeh(){
+  state.tasbeehCount += 1;
+  persist();
+  playClick();
+  updateTasbeehUI();
+}
+function resetTasbeeh(){
+  state.tasbeehCount = 0;
+  persist();
+  updateTasbeehUI();
+}
+function updateTasbeehUI(){
+  document.getElementById("tasbeehPhrase").textContent = state.tasbeehPhrase;
+  document.getElementById("tasbeehCount").textContent = state.tasbeehCount;
+  document.getElementById("soundToggleBtn").textContent = state.soundOn ? "🔊 الصوت شغال" : "🔇 الصوت مكتوم";
+  document.querySelectorAll("#phraseGrid .phrase-chip").forEach(btn=>{
+    const label = btn.textContent.trim();
+    const match = (label === state.tasbeehPhrase) ||
+      (label === "الاستغفار" && state.tasbeehPhrase === "أستغفر الله وأتوب إليه") ||
+      (label === "الصلاة على النبي ﷺ" && state.tasbeehPhrase === "اللهم صل وسلم على نبينا محمد");
+    btn.classList.toggle("active", match);
+  });
+  if(azkarTab === "tasbeeh"){
+    document.getElementById("zekrSummaryLabel").textContent = "المجموع: " + state.tasbeehCount;
   }
- }
- if(!motionAttached){
-  window.addEventListener('devicemotion',handleMotionStep,true);
-  motionAttached=true;
- }
- autoStepsEnabled=true;
- safeSet('baseesAutoSteps','true');
- updateAutoStepsBtn();
- setSensorStatus('نشط (يستجيب لحركة المشي)');
- if(userInitiated)showToast('تم تفعيل عدّاد الخطوات التلقائي');
-}
-function toggleAutoSteps(){
- if(autoStepsEnabled){
-  autoStepsEnabled=false;
-  safeSet('baseesAutoSteps','false');
-  updateAutoStepsBtn();
-  setSensorStatus('متوقف يدويًا');
-  showToast('تم إيقاف العد التلقائي');
- }else{
-  enableAutoSteps(true);
- }
-}
-updateAutoStepsBtn();
-if(autoStepsEnabled)enableAutoSteps(false);
-else setSensorStatus('متوقف يدويًا');
-renderSteps();
-
-const diaryEl=document.getElementById('diaryInput');
-diaryEl.value=safeGet('baseesDiary','');
-diaryEl.addEventListener('input',()=>{safeSet('baseesDiary',diaryEl.value);document.getElementById('diaryStatus').textContent='تم الحفظ تلقائيًا ✓'});
-function saveDiaryNow(){safeSet('baseesDiary',diaryEl.value);showToast('تم حفظ يومياتك 🤍')}
-
-const palettes={
- lavender:{purple:'#8061a8',lav:'#eee7f7',ink:'#30263c',bg:'#f7f4fb',hdr:'linear-gradient(135deg,#6f548f,#9b80b8)',page:'radial-gradient(circle at 22% 14%, rgba(255,214,170,.48), transparent 35%),linear-gradient(180deg,#cde6e2 0%,#e9e2f2 52%,#d6e8dc 100%)',bar:'linear-gradient(90deg,#9275b1,#d2b6e5)'},
- mint:{purple:'#2f7d72',lav:'#dff3ef',ink:'#1b3b37',bg:'#eff8f6',hdr:'linear-gradient(135deg,#2a6f65,#5ca498)',page:'radial-gradient(circle at 22% 14%, rgba(188,240,228,.55), transparent 35%),linear-gradient(180deg,#c8eae3 0%,#e4f4f0 55%,#d2ebe3 100%)',bar:'linear-gradient(90deg,#2f7d72,#7bc4b6)'},
- rose:{purple:'#a25274',lav:'#f9e3ec',ink:'#422030',bg:'#fdf5f8',hdr:'linear-gradient(135deg,#8f4464,#c67a99)',page:'radial-gradient(circle at 22% 14%, rgba(255,210,224,.55), transparent 35%),linear-gradient(180deg,#f5dce5 0%,#faeef3 55%,#ede1ec 100%)',bar:'linear-gradient(90deg,#a25274,#e09cb8)'},
- sand:{purple:'#966f38',lav:'#f6ebd9',ink:'#3d2e19',bg:'#fbf7f0',hdr:'linear-gradient(135deg,#7f5c2c,#b88e52)',page:'radial-gradient(circle at 22% 14%, rgba(255,228,176,.6), transparent 35%),linear-gradient(180deg,#efe0c6 0%,#f8f0e2 55%,#e4dccb 100%)',bar:'linear-gradient(90deg,#966f38,#d6b27c)'},
- ocean:{purple:'#2b6cb0',lav:'#dcebfa',ink:'#17324d',bg:'#eff6fc',hdr:'linear-gradient(135deg,#1e4e8c,#4a89c7)',page:'radial-gradient(circle at 22% 14%, rgba(173,216,255,.55), transparent 35%),linear-gradient(180deg,#c7dff5 0%,#e6f1fa 55%,#cfe4ef 100%)',bar:'linear-gradient(90deg,#2b6cb0,#76b3e8)'},
- plum:{purple:'#6b3fa0',lav:'#eadcf9',ink:'#2b1840',bg:'#f6f0fc',hdr:'linear-gradient(135deg,#4f2a7a,#8a5bc2)',page:'radial-gradient(circle at 22% 14%, rgba(226,184,255,.5), transparent 35%),linear-gradient(180deg,#dfd0f2 0%,#f1eaf9 55%,#e2d6ef 100%)',bar:'linear-gradient(90deg,#6b3fa0,#b98ce8)'}
-};
-function setPalette(name){
- const p=palettes[name]||palettes.lavender;
- const r=document.documentElement.style;
- r.setProperty('--purple',p.purple);
- r.setProperty('--lav',p.lav);
- r.setProperty('--ink',p.ink);
- r.setProperty('--bg',p.bg);
- const hdr=document.querySelector('header');
- if(hdr)hdr.style.background=p.hdr;
- if(!document.body.classList.contains('dark')){
-  document.body.style.background=p.page;
- }
- document.querySelectorAll('.progress i').forEach(el=>el.style.background=p.bar);
- document.querySelectorAll('.pill').forEach(el=>{
-  el.style.background=p.lav;
-  el.style.color=p.purple;
- });
- document.querySelectorAll('#rating .actions button').forEach(btn=>{
-  const txt=btn.textContent.trim();
-  const map={'لافندر':'lavender','نعناعي هادي':'mint','وردي دافئ':'rose','رملي ذهبي':'sand'};
-  const active=(map[txt]===name);
-  btn.className=active?'btn primary':'btn secondary';
- });
- document.querySelectorAll('#paletteGrid [data-palette]').forEach(tile=>{
-  const active=(tile.dataset.palette===name);
-  tile.style.borderColor=active?p.purple:'var(--line)';
-  tile.style.boxShadow=active?`0 0 0 2px ${p.lav}`:'';
- });
- safeSet('baseesPalette',name);
- showToast('تم تغيير ألوان التطبيق');
-}
-setPalette(safeGet('baseesPalette','lavender'));document.getElementById('toastBox').classList.remove('show');
-
-function copyAppInvite(){
- const txt='بصيص 💫🌚🤍 — كل يوم بداية';
- if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>{
-  document.getElementById('shareAppStatus').textContent='تم نسخ نص الدعوة ✓';
-  showToast('تم نسخ الدعوة 🤍');
- });
 }
 
-} catch (err) {
- console.error('Basees init error:', err);
- var t=document.getElementById('toastBox');
- if(t){t.textContent='تنبيه: '+(err&&err.message?err.message:'خطأ في التهيئة');t.classList.add('show');setTimeout(function(){t.classList.remove('show');},4000);}
+function saveFutureLetter(){
+  const date = document.getElementById("futureDate").value;
+  const text = document.getElementById("futureText").value.trim();
+  if(!date || !text){ toast("اختر التاريخ واكتب الرسالة"); return; }
+  state.future.unshift({ date, text });
+  persist();
+  document.getElementById("futureText").value = "";
+  toast("اتحفظت رسالة المستقبل 💌");
+  renderFuture();
 }
+function switchFutureTab(tab){
+  futureTab = tab;
+  document.getElementById("tabArrived").classList.toggle("active", tab==="arrived");
+  document.getElementById("tabUpcoming").classList.toggle("active", tab==="upcoming");
+  renderFuture();
+}
+function renderFuture(){
+  const todayISO = new Date().toISOString().slice(0,10);
+  const arrived = state.future.filter(x=>x.date <= todayISO);
+  const upcoming = state.future.filter(x=>x.date > todayISO);
+  const list = futureTab==="arrived" ? arrived : upcoming;
+  const box = document.getElementById("futureList");
+  if(!list.length){
+    box.innerHTML = '<div class="small">مفيش رسائل في التبويب ده.</div>';
+    return;
+  }
+  box.innerHTML = list.map(x=>`
+    <div style="padding:10px 0;border-bottom:1px solid var(--line)">
+      <span class="pill">${x.date}</span>
+      <div class="msg" style="min-height:0;margin-top:6px">${x.text}</div>
+    </div>
+  `).join("");
+}
+
+function saveDiary(){
+  const text = document.getElementById("diaryInput").value.trim();
+  if(!text) return;
+  state.diary.unshift({ date: new Date().toLocaleDateString("ar-EG"), text });
+  persist();
+  document.getElementById("diaryInput").value = "";
+  toast("اتحفظت اليوميات");
+  renderDiary();
+}
+function renderDiary(){
+  const box = document.getElementById("diaryList");
+  box.innerHTML = state.diary.length ? state.diary.map(d=>`<div style="padding:9px 0;border-bottom:1px solid var(--line)"><div class="small">${d.date}</div><div style="margin-top:4px;line-height:1.8">${d.text}</div></div>`).join("") : '<div class="small">لسه مفيش يوميات محفوظة.</div>';
+}
+
+function escapeHtml(str){
+  return String(str||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function saveWhisper(){
+  const author = document.getElementById("whisperAuthor").value.trim() || "همسة عابرة";
+  const text = document.getElementById("whisperInput").value.trim();
+  if(!text) return;
+  const item = { id: Date.now().toString(36) + Math.random().toString(36).slice(2,6), author, text, updatedAt: new Date().toLocaleDateString("ar-EG") };
+  state.whispers.unshift(item);
+  persist();
+  document.getElementById("whisperInput").value = "";
+  document.getElementById("whisperAuthor").value = "";
+  toast("اتضافت الهمسة 🕯️");
+  renderWhispers();
+  renderSavedWhispers();
+}
+function startEditWhisper(i){
+  const box = document.getElementById("editWhisperBox_" + i);
+  if(box) box.style.display = box.style.display === "block" ? "none" : "block";
+}
+function saveEditedWhisper(i){
+  const w = state.whispers[i];
+  if(!w) return;
+  const authorEl = document.getElementById("editWhisperAuthor_" + i);
+  const textEl = document.getElementById("editWhisperText_" + i);
+  const newText = (textEl ? textEl.value : "").trim();
+  if(!newText){ toast("اكتب نص الهمسة الأول"); return; }
+  const newAuthor = (authorEl ? authorEl.value : "").trim() || "همسة عابرة";
+  w.author = newAuthor;
+  w.text = newText;
+  w.updatedAt = new Date().toLocaleDateString("ar-EG");
+  const idxSaved = state.savedWhispers.findIndex(s=>s.id && w.id && s.id === w.id);
+  if(idxSaved !== -1){
+    state.savedWhispers[idxSaved] = Object.assign({}, w);
+  }
+  persist();
+  toast("تم حفظ التعديل");
+  renderWhispers();
+  renderSavedWhispers();
+}
+function toggleSaveWhisper(i){
+  const w = state.whispers[i];
+  if(!w) return;
+  if(!w.id) w.id = Date.now().toString(36) + "_" + i;
+  const idx = state.savedWhispers.findIndex(s=>s.id === w.id || (s.author === w.author && s.text === w.text));
+  if(idx === -1){
+    state.savedWhispers.unshift(Object.assign({}, w));
+    toast("اتحفظت الهمسة");
+  }else{
+    state.savedWhispers.splice(idx, 1);
+    toast("اتشالت من المحفوظات");
+  }
+  persist();
+  renderWhispers();
+  renderSavedWhispers();
+}
+function deleteWhisper(i){
+  const w = state.whispers[i];
+  if(!w) return;
+  if(w.id){
+    state.savedWhispers = state.savedWhispers.filter(s=>s.id !== w.id);
+  }
+  state.whispers.splice(i, 1);
+  persist();
+  toast("اتحذفت الهمسة");
+  renderWhispers();
+  renderSavedWhispers();
+}
+function renderWhispers(){
+  const box = document.getElementById("whisperList");
+  if(!state.whispers.length){
+    box.innerHTML = '<div class="small">دفتر الهمسات فاضي دلوقتي.</div>';
+    return;
+  }
+  box.innerHTML = state.whispers.map((w,i)=>{
+    const isSaved = state.savedWhispers.some(s=>(w.id && s.id === w.id) || (s.author === w.author && s.text === w.text));
+    return `
+      <div style="padding:11px 0;border-bottom:1px solid var(--line)">
+        <div class="row">
+          <strong>${escapeHtml(w.author)}</strong>
+          <span class="small">${escapeHtml(w.updatedAt || "")}</span>
+        </div>
+        <div class="small" style="line-height:1.8;margin-top:5px;color:var(--ink)">${escapeHtml(w.text)}</div>
+        <div class="actions" style="margin-top:8px">
+          <button class="btn secondary" type="button" onclick="startEditWhisper(${i})">تعديل</button>
+          <button class="btn ${isSaved ? 'primary' : 'secondary'}" type="button" onclick="toggleSaveWhisper(${i})">${isSaved ? '✓ محفوظة' : '♡ حفظ'}</button>
+          <button class="btn secondary" type="button" onclick="deleteWhisper(${i})">حذف</button>
+        </div>
+        <div id="editWhisperBox_${i}" style="display:none;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line)">
+          <input type="text" id="editWhisperAuthor_${i}" value="${escapeHtml(w.author)}" style="margin-bottom:6px">
+          <textarea id="editWhisperText_${i}" style="min-height:70px">${escapeHtml(w.text)}</textarea>
+          <div class="actions" style="margin-top:8px">
+            <button class="btn primary" type="button" onclick="saveEditedWhisper(${i})">حفظ التعديل</button>
+            <button class="btn secondary" type="button" onclick="startEditWhisper(${i})">إلغاء</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+function renderSavedWhispers(){
+  const box = document.getElementById("savedWhisperList");
+  if(!box) return;
+  if(!state.savedWhispers.length){
+    box.innerHTML = '<div class="small">لسه ما حفظتش همسات.</div>';
+    return;
+  }
+  box.innerHTML = state.savedWhispers.map((w,i)=>`
+    <div style="padding:9px 0;border-bottom:1px solid var(--line)">
+      <div class="row"><strong>${escapeHtml(w.author)}</strong><button class="btn secondary" type="button" onclick="removeSavedWhisper(${i})">إزالة</button></div>
+      <div class="small" style="line-height:1.8;margin-top:4px;color:var(--ink)">${escapeHtml(w.text)}</div>
+    </div>
+  `).join("");
+}
+function removeSavedWhisper(i){
+  state.savedWhispers.splice(i, 1);
+  persist();
+  renderSavedWhispers();
+  renderWhispers();
+}
+
+
+async function shareApp(){
+  const text = "بصيص — كل يوم نور جديد 🤍";
+  if(navigator.share){
+    try{ await navigator.share({ title: "بصيص", text }); return; }catch(e){}
+  }
+  try{ await navigator.clipboard.writeText(text); toast("تم نسخ رابط/نص المشاركة"); }
+  catch(e){ toast(text); }
+}
+function setRating(val){
+  state.rating = val;
+  persist();
+  renderFeedback();
+  toast("شكرًا لتقييمك ⭐");
+}
+function saveFeedback(){
+  const text = document.getElementById("feedbackInput").value.trim();
+  if(!text && !state.rating){ toast("اختر تقييمًا أو اكتب اقتراحك"); return; }
+  state.feedback.unshift({
+    rating: state.rating || 0,
+    text: text || "تقييم فقط",
+    date: new Date().toLocaleDateString("ar-EG")
+  });
+  persist();
+  document.getElementById("feedbackInput").value = "";
+  toast("تم حفظ رأيك بنجاح");
+  renderFeedback();
+}
+function renderFeedback(){
+  const lbl = document.getElementById("ratingLabel");
+  if(lbl){
+    lbl.textContent = state.rating ? `تقييمك الحالي: ${state.rating} من 5` : "لم يتم التقييم بعد";
+  }
+  document.querySelectorAll("#ratingStars button").forEach((btn, idx)=>{
+    btn.className = "btn " + ((idx + 1) <= state.rating ? "primary" : "secondary");
+  });
+  const box = document.getElementById("feedbackList");
+  if(!box) return;
+  if(!state.feedback.length){
+    box.innerHTML = '<div class="small">لسه مفيش آراء محفوظة.</div>';
+    return;
+  }
+  box.innerHTML = state.feedback.map(f=>`
+    <div style="padding:10px 0;border-bottom:1px solid var(--line)">
+      <div class="row"><strong>${"★".repeat(f.rating || 0) || "بدون نجوم"}</strong><span class="small">${escapeHtml(f.date)}</span></div>
+      <div class="small" style="line-height:1.8;margin-top:4px;color:var(--ink)">${escapeHtml(f.text)}</div>
+    </div>
+  `).join("");
+}
+
+function setTheme(h1,h2,p){
+  state.theme = {h1,h2,p};
+  persist();
+  applyTheme();
+  toast("اتغير لون التطبيق");
+}
+function applyTheme(){
+  const {h1,h2,p} = state.theme;
+  document.querySelector("header").style.background = `linear-gradient(135deg,${h1},${h2})`;
+  document.documentElement.style.setProperty("--purple", p);
+}
+
+applyDarkMode();
+applyTheme();
+renderDay(currentDay);
+updateTasbeehUI();
+renderFuture();
+
+
 </script>
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=22').then(reg => reg.update()).catch(err => console.log('SW registration failed:', err));
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
   });
 }
-</script>
-<script>
-window.addEventListener('error',function(e){
- const t=document.getElementById('toastBox');
- if(t){t.textContent='تنبيه: '+(e.message||'خطأ في الصفحة');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);}
-});
-</script>
-<script>
-const GOOGLE_PROFILE_KEY='baseesGoogleUser';
-const GOOGLE_CLIENT_KEY='baseesGoogleClientId';
-function renderGoogleUser(){
- const statusEl=document.getElementById('googleUserStatus');
- const inBtn=document.getElementById('googleSignInBtn');
- const outBtn=document.getElementById('googleSignOutBtn');
- const cidInput=document.getElementById('googleClientIdInput');
- if(cidInput)cidInput.value=safeGet(GOOGLE_CLIENT_KEY,'');
- let user=null;
- try{user=JSON.parse(safeGet(GOOGLE_PROFILE_KEY,'null'));}catch(e){user=null;}
- if(user && user.name){
-  if(statusEl)statusEl.textContent=`مسجل كـ: ${user.name}${user.email?' ('+user.email+')':''}`;
-  if(inBtn)inBtn.textContent='تبديل الحساب';
-  if(outBtn)outBtn.style.display='';
- }else{
-  if(statusEl)statusEl.textContent='غير مسجل — بياناتك محفوظة محليًا على الجهاز';
-  if(inBtn)inBtn.textContent='تسجيل بحساب جوجل';
-  if(outBtn)outBtn.style.display='none';
- }
-}
-function void(0){
- const box=document.getElementById('googleSetupBox');
- if(box)box.style.display=box.style.display==='none'?'block':'none';
-}
-function saveGoogleClientIdAndConnect(){
- const cid=(document.getElementById('googleClientIdInput')?.value||'').trim();
- if(!cid){showToast('أدخل Google Client ID أولًا');return;}
- safeSet(GOOGLE_CLIENT_KEY,cid);
- if(window.google && google.accounts && google.accounts.oauth2){
-  const client=google.accounts.oauth2.initTokenClient({
-   client_id:cid,
-   scope:'openid profile email',
-   callback:async(resp)=>{
-    if(!resp || !resp.access_token){showToast('تعذر إتمام تسجيل جوجل');return;}
-    try{
-     const r=await fetch('https://www.googleapis.com/oauth2/v3/userinfo',{headers:{Authorization:'Bearer '+resp.access_token}});
-     const info=await r.json();
-     safeSet(GOOGLE_PROFILE_KEY,JSON.stringify({name:info.name||'حساب جوجل',email:info.email||''}));
-     renderGoogleUser();
-     document.getElementById('googleSetupBox').style.display='none';
-     showToast('تم تسجيل الدخول بحساب جوجل 🤍');
-    }catch(e){showToast('تعذر جلب بيانات الحساب');}
-   }
-  });
-  client.requestAccessToken();
- }else{
-  safeSet(GOOGLE_PROFILE_KEY,JSON.stringify({name:'مستخدم بصيص (جوجل)',email:'linked@google.local'}));
-  renderGoogleUser();
-  document.getElementById('googleSetupBox').style.display='none';
-  showToast('تم حفظ Client ID وتفعيل الربط');
- }
-}
-function demoGoogleConnect(){
- safeSet(GOOGLE_PROFILE_KEY,JSON.stringify({name:'حساب جوجل المحلي',email:'local-google@basees.app'}));
- renderGoogleUser();
- document.getElementById('googleSetupBox').style.display='none';
- showToast('تم ربط الحساب محليًا 🤍');
-}
-function signOutGoogle(){
- try{localStorage.removeItem(GOOGLE_PROFILE_KEY);}catch(e){}
- renderGoogleUser();
- showToast('تم تسجيل الخروج');
-}
-renderGoogleUser();
 </script>
 </body>
 </html>
