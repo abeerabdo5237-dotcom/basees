@@ -1,5 +1,11 @@
 const CACHE_NAME = "basees-v1";
-const ASSETS = ["/", "/index.html", "/manifest.json", "/icon-192.png", "/icon-512.png"];
+const ASSETS = [
+  "/basees/",
+  "/basees/index.html",
+  "/basees/manifest.json",
+  "/basees/icon-192.png",
+  "/basees/icon-512.png"
+];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
