@@ -1,4 +1,4 @@
-const CACHE_NAME = "basees-v1";
+const CACHE_NAME = "basees-v2";
 const ASSETS = [
   "/basees/",
   "/basees/index.html",
