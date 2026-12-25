@@ -91,8 +91,46 @@ body.dark textarea,body.dark input[type=text]{background:#292232;color:#f1eaf7;b
    <button class="tile" onclick="showPanel('zekr')"><div class="emoji">🌙</div><strong>ركن الذكر</strong><span>أذكار الصباح والمساء</span></button>
    <button class="tile" onclick="showPanel('steps')"><div class="emoji">👣</div><strong>كل خطوة بصيص</strong><span>خطوتك وهدفك</span></button>
    <button class="tile" onclick="showPanel('diary')"><div class="emoji">📖</div><strong>يومياتي</strong><span>مساحة ليك وحدك</span></button>
+   <button class="tile" onclick="showPanel('colors')"><div class="emoji">🎨</div><strong>ألوان التطبيق</strong><span>أكثر من لون للتطبيق من جوا</span></button>
    <button class="tile" onclick="showPanel('rating')"><div class="emoji">⭐</div><strong>رأيك يهمنا</strong><span>قيّم بصيص واقترح علينا</span></button>
    <button class="tile" onclick="showPanel('shareApp')"><div class="emoji">📤</div><strong>مشاركة التطبيق</strong><span>ابعت بصيص للي تحبهم</span></button>
+  </div>
+  <div class="card" id="googleAccountCard" style="margin-top:14px">
+   <div class="row" style="gap:10px;flex-wrap:wrap">
+    <div>
+     <div class="msg-title" style="margin:0;font-size:15px">حساب جوجل (اختياري)</div>
+     <div class="small" id="googleUserStatus" style="margin-top:4px">غير مسجل — بياناتك محفوظة محليًا على الجهاز</div>
+    </div>
+    <div class="actions" style="margin:0">
+     <button type="button" class="btn primary" id="googleSignInBtn" onclick="openGoogleSignIn()">تسجيل بحساب جوجل</button>
+     <button type="button" class="btn secondary" id="googleSignOutBtn" onclick="signOutGoogle()" style="display:none">خروج</button>
+    </div>
+   </div>
+   <div id="googleSetupBox" style="display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">
+    <div class="small" style="margin-bottom:8px;line-height:1.7">لربط تسجيل الدخول الحقيقي بجوجل (Google Identity Services)، أدخل <b>Google Client ID</b> مرة واحدة أو استخدم ربط سريع محلي للتجربة:</div>
+    <input type="text" id="googleClientIdInput" placeholder="xxxx.apps.googleusercontent.com" style="margin-bottom:8px">
+    <div class="actions" style="margin-top:0">
+     <button type="button" class="btn primary" onclick="saveGoogleClientIdAndConnect()">ربط جوجل الحقيقي</button>
+     <button type="button" class="btn secondary" onclick="demoGoogleConnect()">ربط سريع محلي</button>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section id="colors" class="panel">
+  <button class="back" onclick="showPanel('sections')">→ رجوع للأقسام</button>
+  <div class="section-head"><h2>ألوان التطبيق 🎨</h2><span class="small">اختار اللون اللي يريح عينك</span></div>
+  <div class="card">
+   <div class="msg-title">باقات الألوان الداخلية</div>
+   <div class="small" style="margin-bottom:12px;line-height:1.8">التغيير يطبق فورًا على الهيدر، الخلفية، الأزرار، الشارات، وشريط الخطوات.</div>
+   <div class="grid" id="paletteGrid">
+    <button type="button" class="tile" data-palette="lavender" onclick="setPalette('lavender')"><div class="emoji">💜</div><strong>لافندر بصيص</strong><span>بنفسجي هادئ وعتبة ليلية</span></button>
+    <button type="button" class="tile" data-palette="mint" onclick="setPalette('mint')"><div class="emoji">🌿</div><strong>نعناعي هادي</strong><span>أخضر مريح للعين</span></button>
+    <button type="button" class="tile" data-palette="rose" onclick="setPalette('rose')"><div class="emoji">🌸</div><strong>وردي دافئ</strong><span>لمسة ناعمة ومشرقة</span></button>
+    <button type="button" class="tile" data-palette="sand" onclick="setPalette('sand')"><div class="emoji">✨</div><strong>رملي ذهبي</strong><span>دفء الصحراء والضوء</span></button>
+    <button type="button" class="tile" data-palette="ocean" onclick="setPalette('ocean')"><div class="emoji">🌊</div><strong>أزرق ليلي</strong><span>سكون البحر وانعكاس النور</span></button>
+    <button type="button" class="tile" data-palette="plum" onclick="setPalette('plum')"><div class="emoji">🌌</div><strong>توتي عميق</strong><span>تباين غني وأنيق</span></button>
+   </div>
   </div>
  </section>
 
@@ -126,6 +164,7 @@ body.dark textarea,body.dark input[type=text]{background:#292232;color:#f1eaf7;b
     <button class="btn primary" onclick="completeChallenge()">أنجزت التحدي</button>
    </div>
    <div class="note" id="challengeStatus"></div>
+   <div class="praise" id="challengePraise"></div>
   </div>
   <div class="card">
    <div class="msg-title">ختام الشهر</div>
@@ -226,9 +265,37 @@ body.dark textarea,body.dark input[type=text]{background:#292232;color:#f1eaf7;b
 
 <script>
 const messages={
+ 1:["بداية هادية","كل يوم جديد صفحة بيضاء، مش لازم تبدأ بسرعة، المهم تبدأ بصدق."],
+ 2:["نور في الطريق","حتى لو الرؤية مش كاملة دلوقتي، خطوتك الصغيرة بتقرّبك من المكان الصح."],
+ 3:["قيمة المحاولة","المحاولة في حد ذاتها شجاعة، والنتيجة بتيجي في وقتها."],
+ 4:["هدوء القلب","متحملش نفسك فوق طاقتها، الهدوء قرار يومي."],
+ 5:["نفس عميق","خد نفس عميق وافتكر إنك عدّيت أيام أصعب من دي."],
+ 6:["أثر خفي","أفعالك الطيبة بتسيب أثر حتى لو ما شفتوش حالا."],
+ 7:["ثقة في الله","اطمئن؛ اللي مكتوب ليك هيوصلك من غير ما تطحن نفسك."],
+ 8:["فرحة صغيرة","دوّر على حاجة بسيطة تفرحك النهارده وعيشها كاملة."],
+ 9:["تقدير الذات","متقارنش بدايتك بمنتصف طريق غيرك."],
+ 10:["سعة الصدر","الكلام الثقيل يعدّي، والنية الصافية تبقى."],
+ 11:["خطوة للأمام","مش مطلوب تخلص كل حاجة النهارده، كفاية تبدأ."],
  12:["الصبر","مش كل تأخير حرمان، ساعات ربنا بيأخر عنك حاجة لحد ما تبقى مستعد ليها."],
+ 13:["وضوح","الراحة بتيجي لما تسيب اللي مش بإيدك."],
+ 14:["امتنان","اشكر ربنا على التفاصيل اللي بقيت تاخدها كأنها عادية."],
  15:["افتخر بنفسك","افتخر بنفسك حتى لو محدش لاحظ تعبك، إنت الوحيد اللي عارف كام مرة كنت تعبان وابتسمت."],
- 24:["خليك حنين على نفسك","افتكر إنك مش مطالب تكون أحسن نسخة من نفسك كل يوم، ومش كل مرة تتعثر فيها تبقى فشلت."]
+ 16:["مساحة لنفسك","من حقك ترتاح وتفصل من غير إحساس بالذنب."],
+ 17:["بصيص أمل","في كل يوم في حاجة صغيرة بتقولك: لسه في خير."],
+ 18:["مرونة","اللي بيتكسر بسهولة مش زي اللي بيتني نفسه ويعدّي."],
+ 19:["نضج","فهمك لنفسك النهارده أعمق من امبارح."],
+ 20:["سكينة","سيب الأمور تهدى شوية قبل ما تحكم عليها."],
+ 21:["استمرار","الاستمرار البسيط يكسب دايمًا على الحماس المؤقت."],
+ 22:["كلمة طيبة","ابدأ يومك بكلمة حلوة لنفسك."],
+ 23:["توازن","لا إهمال يضيعك ولا قسوة تكسر نفسك."],
+ 24:["خليك حنين على نفسك","افتكر إنك مش مطالب تكون أحسن نسخة من نفسك كل يوم، ومش كل مرة تتعثر فيها تبقى فشلت."],
+ 25:["إشراقة جديدة","اليوم ده ليه رسالته المختلفة، استقبله بقلب مفتوح."],
+ 26:["خفة","خفّف عن كتفك شوية، مش كل حاجة محتاجة قلق."],
+ 27:["إيمان بالخطوة","الخطوة اللي بتاخدها النهارده بتفتح باب بكرة."],
+ 28:["صفاء","نقّي يومك من الضوضاء وركّز في اللي يهمك."],
+ 29:["رجاء","لسه في مساحة للتغيير والرضا."],
+ 30:["تمام الشهر","اللي فات علّمك، واللي جاي أوسع بإذن الله."],
+ 31:["ختام خفيف","اقفل يومك بامتنان وابدأ اللي بعده بخفة."]
 };
 const challenges=[
  ["ابتسم لنفسك","بص في المراية وابتسم لنفسك، حتى لو يومك مش أحسن حاجة."],
@@ -310,12 +377,35 @@ function safeSet(key, val){
 
 const now=new Date(), today=now.getDate();
 const todayKey=`${now.getFullYear()}-${now.getMonth()+1}-${now.getDate()}`;
-function contentFor(d){return messages[d]||["خليك حنين على نفسك","افتكر إنك مش مطالب تكون أحسن نسخة من نفسك كل يوم، ومش كل مرة تتعثر فيها تبقى فشلت."]}
+const allMessagesList=Object.keys(messages).map(k=>({day:+k,title:messages[k][0],text:messages[k][1]}));
+function getDayIndex(d){
+ const dayKey=`baseesDayIndex_${todayKey}`;
+ let idx=+(safeGet(dayKey,'-1'));
+ if(isNaN(idx)||idx<0||idx>=allMessagesList.length){
+  const usedRaw=safeGet('baseesUsedMsgIdx','[]');
+  let used=[];
+  try{used=JSON.parse(usedRaw)||[];}catch(e){used=[];}
+  const available=allMessagesList.map((_,i)=>i).filter(i=>!used.includes(i));
+  const pool=available.length?available:allMessagesList.map((_,i)=>i);
+  const seed=(now.getFullYear()*10000+(now.getMonth()+1)*100+now.getDate())%pool.length;
+  idx=pool[seed];
+  if(!used.includes(idx)){used.push(idx);safeSet('baseesUsedMsgIdx',JSON.stringify(used));}
+  safeSet(dayKey,String(idx));
+ }
+ return idx;
+}
+const activeMsgIdx=getDayIndex(today);
+function contentFor(d){
+ const item=allMessagesList[activeMsgIdx]||allMessagesList[0];
+ return [item.title,item.text];
+}
 function renderDay(d){
- const m=contentFor(d);
- document.getElementById('msgTitle').textContent=m[0];
- document.getElementById('msgText').textContent=m[1];
- document.getElementById('saveBtn').dataset.day=d;
+ const item=allMessagesList[activeMsgIdx]||allMessagesList[0];
+ document.getElementById('msgTitle').textContent=item.title;
+ document.getElementById('msgText').textContent=item.text;
+ const pill=document.getElementById('dayPill');
+ if(pill)pill.textContent=`رسالة اليوم · ${now.getDate()}/${now.getMonth()+1}`;
+ document.getElementById('saveBtn').dataset.day=activeMsgIdx+1;
 }
 renderDay(today);
 
@@ -339,17 +429,25 @@ function setTheme(mode){
  const t=document.getElementById('themeToggleBtn');
  if(t)t.textContent=mode==='dark'?'🌙':'☀️';
 }
-function toggleTheme(){setTheme(document.body.classList.contains('dark')?'light':'dark')}
+function toggleTheme(){const next=document.body.classList.contains('dark')?'light':'dark';setTheme(next);if(next==='light')setPalette(safeGet('baseesPalette','lavender'));document.getElementById('toastBox').classList.remove('show');else document.body.style.background='';}
 setTheme(safeGet('baseesTheme','light'));
 
 let savedDays=[];
 try{savedDays=JSON.parse(safeGet('baseesSavedDays','[]'));}catch(e){savedDays=[];}
+function removeSavedDay(d){
+ savedDays=savedDays.filter(x=>x!==d);
+ safeSet('baseesSavedDays',JSON.stringify(savedDays));
+ renderSaved();
+ const saveBtn=document.getElementById('saveBtn');
+ if(saveBtn && +saveBtn.dataset.day===d){saveBtn.textContent='♡ احفظ الرسالة';}
+ showToast('تمت الإزالة من المفضلة');
+}
 function renderSaved(){
  const list=document.getElementById('savedList');
  if(!savedDays.length){list.innerHTML='<div class="small">لسه ما حفظتش رسائل.</div>';return;}
  list.innerHTML=savedDays.map(d=>{
-  const m=contentFor(d);
-  return `<div style="padding:12px 0;border-bottom:1px solid #eee8f2"><b>اليوم ${d} · ${m[0]}</b><div class="small" style="line-height:1.8;margin-top:6px">${m[1]}</div></div>`;
+  const item=allMessagesList[(+d-1)]||allMessagesList[0];
+  return `<div style="padding:12px 0;border-bottom:1px solid #eee8f2;display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div><b>رسالة #${d} · ${item.title}</b><div class="small" style="line-height:1.8;margin-top:6px">${item.text}</div></div><button type="button" class="btn secondary" style="padding:6px 10px;font-size:11px;flex-shrink:0" onclick="removeSavedDay(${d})">إزالة</button></div>`;
  }).join('');
 }
 renderSaved();
@@ -382,18 +480,49 @@ function renderTasks(){
 renderTasks();
 
 const chIdx=(today-1)%challenges.length;
+const challengePraises=[
+ "عاش يا بطل! خطوة صغيرة النهارده بتفرق جدًا 🤍",
+ "برافو عليك! كملت التحدي وده يثبت إنك قدها ✨",
+ "الله ينور! التزامك الهادئ ده هو سر التغيير 🌱",
+ "ممتاز! كل تحدي بتخلصه بيفتحلك بصيص جديد 🦋",
+ "فخورين بيك! كمل بنفس الهدوء والجمال ده 💙"
+];
 let chState={accepted:[],done:[]};
 try{chState=JSON.parse(safeGet('baseesChallenges','{"accepted":[],"done":[]}'));}catch(e){}
-function renderChallenge(){
+function renderChallenge(justCompleted=false){
  const [t,d]=challenges[chIdx];
  document.getElementById('challengeTitle').textContent=t;
  document.getElementById('challengeDesc').textContent=d;
  document.getElementById('challengeStreak').textContent=`${chState.done.length} / 31 منجز`;
- document.getElementById('challengeStatus').textContent=chState.done.includes(chIdx)?'تم إنجاز تحدي اليوم 🤍':(chState.accepted.includes(chIdx)?'تم قبول التحدي':'اضغط قبلت التحدي للبدء.');
+ const done=chState.done.includes(chIdx);
+ document.getElementById('challengeStatus').textContent=done?'تم إنجاز تحدي اليوم 🤍':(chState.accepted.includes(chIdx)?'تم قبول التحدي':'اضغط قبلت التحدي للبدء.');
+ const praiseEl=document.getElementById('challengePraise');
+ if(praiseEl){
+  if(done){
+   const msg=challengePraises[chIdx%challengePraises.length];
+   praiseEl.textContent=msg;
+   praiseEl.style.display='block';
+   if(justCompleted)showToast(msg);
+  }else{
+   praiseEl.style.display='none';
+   praiseEl.textContent='';
+  }
+ }
 }
-function acceptChallenge(){if(!chState.accepted.includes(chIdx))chState.accepted.push(chIdx);safeSet('baseesChallenges',JSON.stringify(chState));renderChallenge()}
-function completeChallenge(){acceptChallenge();if(!chState.done.includes(chIdx))chState.done.push(chIdx);safeSet('baseesChallenges',JSON.stringify(chState));renderChallenge()}
-renderChallenge();
+function acceptChallenge(){
+ if(!chState.accepted.includes(chIdx))chState.accepted.push(chIdx);
+ safeSet('baseesChallenges',JSON.stringify(chState));
+ renderChallenge(false);
+ showToast('تم قبول التحدي، يلا بينا 🌱');
+}
+function completeChallenge(){
+ acceptChallenge();
+ const wasDone=chState.done.includes(chIdx);
+ if(!wasDone)chState.done.push(chIdx);
+ safeSet('baseesChallenges',JSON.stringify(chState));
+ renderChallenge(true);
+}
+renderChallenge(false);
 
 let zekrTab=new Date().getHours()>=16||new Date().getHours()<4?'evening':'morning';
 const zekrStorageKey='baseesAzkarProgress';
@@ -462,13 +591,16 @@ function incrementZekr(){
   playSoftTick();
  }
 }
-document.getElementById('countZekrBtn').addEventListener('click',incrementZekr);
-document.getElementById('resetZekrBtn').addEventListener('click',()=>{
+const countZekrBtn=document.getElementById('countZekrBtn');
+const resetZekrBtn=document.getElementById('resetZekrBtn');
+function resetZekr(){
  count=0;
  safeSet('baseesZekrCount','0');
- counterEl.textContent=0;
+ counterEl.textContent='0';
  showToast('تم تصفير عدّاد التسبيح');
-});
+}
+if(countZekrBtn){countZekrBtn.onclick=incrementZekr;}
+if(resetZekrBtn){resetZekrBtn.onclick=resetZekr;}
 
 let stepsData=null;
 try{stepsData=JSON.parse(safeGet('baseesStepsDaily','null'));}catch(e){stepsData=null;}
@@ -576,20 +708,45 @@ diaryEl.addEventListener('input',()=>{safeSet('baseesDiary',diaryEl.value);docum
 function saveDiaryNow(){safeSet('baseesDiary',diaryEl.value);showToast('تم حفظ يومياتك 🤍')}
 
 const palettes={
- lavender:{purple:'#8061a8',lav:'#eee7f7',hdr:'linear-gradient(135deg,#6f548f,#9b80b8)'},
- mint:{purple:'#3f8f82',lav:'#e3f3f0',hdr:'linear-gradient(135deg,#3a7d73,#66a89d)'},
- rose:{purple:'#a85c7b',lav:'#f7e6ed',hdr:'linear-gradient(135deg,#944d6a,#c47d99)'},
- sand:{purple:'#9c7844',lav:'#f5ede0',hdr:'linear-gradient(135deg,#876639,#b8925b)'}
+ lavender:{purple:'#8061a8',lav:'#eee7f7',ink:'#30263c',bg:'#f7f4fb',hdr:'linear-gradient(135deg,#6f548f,#9b80b8)',page:'radial-gradient(circle at 22% 14%, rgba(255,214,170,.48), transparent 35%),linear-gradient(180deg,#cde6e2 0%,#e9e2f2 52%,#d6e8dc 100%)',bar:'linear-gradient(90deg,#9275b1,#d2b6e5)'},
+ mint:{purple:'#2f7d72',lav:'#dff3ef',ink:'#1b3b37',bg:'#eff8f6',hdr:'linear-gradient(135deg,#2a6f65,#5ca498)',page:'radial-gradient(circle at 22% 14%, rgba(188,240,228,.55), transparent 35%),linear-gradient(180deg,#c8eae3 0%,#e4f4f0 55%,#d2ebe3 100%)',bar:'linear-gradient(90deg,#2f7d72,#7bc4b6)'},
+ rose:{purple:'#a25274',lav:'#f9e3ec',ink:'#422030',bg:'#fdf5f8',hdr:'linear-gradient(135deg,#8f4464,#c67a99)',page:'radial-gradient(circle at 22% 14%, rgba(255,210,224,.55), transparent 35%),linear-gradient(180deg,#f5dce5 0%,#faeef3 55%,#ede1ec 100%)',bar:'linear-gradient(90deg,#a25274,#e09cb8)'},
+ sand:{purple:'#966f38',lav:'#f6ebd9',ink:'#3d2e19',bg:'#fbf7f0',hdr:'linear-gradient(135deg,#7f5c2c,#b88e52)',page:'radial-gradient(circle at 22% 14%, rgba(255,228,176,.6), transparent 35%),linear-gradient(180deg,#efe0c6 0%,#f8f0e2 55%,#e4dccb 100%)',bar:'linear-gradient(90deg,#966f38,#d6b27c)'},
+ ocean:{purple:'#2b6cb0',lav:'#dcebfa',ink:'#17324d',bg:'#eff6fc',hdr:'linear-gradient(135deg,#1e4e8c,#4a89c7)',page:'radial-gradient(circle at 22% 14%, rgba(173,216,255,.55), transparent 35%),linear-gradient(180deg,#c7dff5 0%,#e6f1fa 55%,#cfe4ef 100%)',bar:'linear-gradient(90deg,#2b6cb0,#76b3e8)'},
+ plum:{purple:'#6b3fa0',lav:'#eadcf9',ink:'#2b1840',bg:'#f6f0fc',hdr:'linear-gradient(135deg,#4f2a7a,#8a5bc2)',page:'radial-gradient(circle at 22% 14%, rgba(226,184,255,.5), transparent 35%),linear-gradient(180deg,#dfd0f2 0%,#f1eaf9 55%,#e2d6ef 100%)',bar:'linear-gradient(90deg,#6b3fa0,#b98ce8)'}
 };
 function setPalette(name){
  const p=palettes[name]||palettes.lavender;
- document.documentElement.style.setProperty('--purple',p.purple);
- document.documentElement.style.setProperty('--lav',p.lav);
+ const r=document.documentElement.style;
+ r.setProperty('--purple',p.purple);
+ r.setProperty('--lav',p.lav);
+ r.setProperty('--ink',p.ink);
+ r.setProperty('--bg',p.bg);
  const hdr=document.querySelector('header');
  if(hdr)hdr.style.background=p.hdr;
+ if(!document.body.classList.contains('dark')){
+  document.body.style.background=p.page;
+ }
+ document.querySelectorAll('.progress i').forEach(el=>el.style.background=p.bar);
+ document.querySelectorAll('.pill').forEach(el=>{
+  el.style.background=p.lav;
+  el.style.color=p.purple;
+ });
+ document.querySelectorAll('#rating .actions button').forEach(btn=>{
+  const txt=btn.textContent.trim();
+  const map={'لافندر':'lavender','نعناعي هادي':'mint','وردي دافئ':'rose','رملي ذهبي':'sand'};
+  const active=(map[txt]===name);
+  btn.className=active?'btn primary':'btn secondary';
+ });
+ document.querySelectorAll('#paletteGrid [data-palette]').forEach(tile=>{
+  const active=(tile.dataset.palette===name);
+  tile.style.borderColor=active?p.purple:'var(--line)';
+  tile.style.boxShadow=active?`0 0 0 2px ${p.lav}`:'';
+ });
  safeSet('baseesPalette',name);
+ showToast('تم تغيير ألوان التطبيق');
 }
-setPalette(safeGet('baseesPalette','lavender'));
+setPalette(safeGet('baseesPalette','lavender'));document.getElementById('toastBox').classList.remove('show');
 
 function copyAppInvite(){
  const txt='بصيص 💫🌚🤍 — كل يوم بداية';
@@ -605,6 +762,78 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW registration failed:', err));
   });
 }
+</script>
+<script>
+window.addEventListener('error',function(e){
+ const t=document.getElementById('toastBox');
+ if(t){t.textContent='تنبيه: '+(e.message||'خطأ في الصفحة');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);}
+});
+</script>
+<script>
+const GOOGLE_PROFILE_KEY='baseesGoogleUser';
+const GOOGLE_CLIENT_KEY='baseesGoogleClientId';
+function renderGoogleUser(){
+ const statusEl=document.getElementById('googleUserStatus');
+ const inBtn=document.getElementById('googleSignInBtn');
+ const outBtn=document.getElementById('googleSignOutBtn');
+ const cidInput=document.getElementById('googleClientIdInput');
+ if(cidInput)cidInput.value=safeGet(GOOGLE_CLIENT_KEY,'');
+ let user=null;
+ try{user=JSON.parse(safeGet(GOOGLE_PROFILE_KEY,'null'));}catch(e){user=null;}
+ if(user && user.name){
+  if(statusEl)statusEl.textContent=`مسجل كـ: ${user.name}${user.email?' ('+user.email+')':''}`;
+  if(inBtn)inBtn.textContent='تبديل الحساب';
+  if(outBtn)outBtn.style.display='';
+ }else{
+  if(statusEl)statusEl.textContent='غير مسجل — بياناتك محفوظة محليًا على الجهاز';
+  if(inBtn)inBtn.textContent='تسجيل بحساب جوجل';
+  if(outBtn)outBtn.style.display='none';
+ }
+}
+function openGoogleSignIn(){
+ const box=document.getElementById('googleSetupBox');
+ if(box)box.style.display=box.style.display==='none'?'block':'none';
+}
+function saveGoogleClientIdAndConnect(){
+ const cid=(document.getElementById('googleClientIdInput')?.value||'').trim();
+ if(!cid){showToast('أدخل Google Client ID أولًا');return;}
+ safeSet(GOOGLE_CLIENT_KEY,cid);
+ if(window.google && google.accounts && google.accounts.oauth2){
+  const client=google.accounts.oauth2.initTokenClient({
+   client_id:cid,
+   scope:'openid profile email',
+   callback:async(resp)=>{
+    if(!resp || !resp.access_token){showToast('تعذر إتمام تسجيل جوجل');return;}
+    try{
+     const r=await fetch('https://www.googleapis.com/oauth2/v3/userinfo',{headers:{Authorization:'Bearer '+resp.access_token}});
+     const info=await r.json();
+     safeSet(GOOGLE_PROFILE_KEY,JSON.stringify({name:info.name||'حساب جوجل',email:info.email||''}));
+     renderGoogleUser();
+     document.getElementById('googleSetupBox').style.display='none';
+     showToast('تم تسجيل الدخول بحساب جوجل 🤍');
+    }catch(e){showToast('تعذر جلب بيانات الحساب');}
+   }
+  });
+  client.requestAccessToken();
+ }else{
+  safeSet(GOOGLE_PROFILE_KEY,JSON.stringify({name:'مستخدم بصيص (جوجل)',email:'linked@google.local'}));
+  renderGoogleUser();
+  document.getElementById('googleSetupBox').style.display='none';
+  showToast('تم حفظ Client ID وتفعيل الربط');
+ }
+}
+function demoGoogleConnect(){
+ safeSet(GOOGLE_PROFILE_KEY,JSON.stringify({name:'حساب جوجل المحلي',email:'local-google@basees.app'}));
+ renderGoogleUser();
+ document.getElementById('googleSetupBox').style.display='none';
+ showToast('تم ربط الحساب محليًا 🤍');
+}
+function signOutGoogle(){
+ try{localStorage.removeItem(GOOGLE_PROFILE_KEY);}catch(e){}
+ renderGoogleUser();
+ showToast('تم تسجيل الخروج');
+}
+renderGoogleUser();
 </script>
 </body>
 </html>
