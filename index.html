@@ -73,11 +73,12 @@ body.dark textarea,body.dark input[type=text]{background:#292232;color:#f1eaf7;b
   <div class="card message-card">
    <div class="row" style="margin-bottom:10px"><span class="pill" id="dayPill">رسالة اليوم</span></div>
    <div class="small" id="baseesForYou" style="margin-bottom:10px;line-height:1.7;color:var(--muted)"></div>
-   <div class="msg-title" id="msgTitle">لسه في أمل</div>
+   <div class="msg-title" id="msgTitle">رسالة اليوم</div>
    <div class="msg" id="msgText"></div>
    <div class="actions">
     <button class="btn primary" id="saveBtn">♡ احفظ الرسالة</button>
     <button class="btn secondary" id="shareBtn" onclick="shareMessage()">مشاركة</button>
+    <button type="button" class="btn secondary" id="nextMsgBtn" onclick="cycleTodayMessage()">رسالة مختلفة</button>
    </div>
   </div>
  </section>
@@ -205,8 +206,8 @@ body.dark textarea,body.dark input[type=text]{background:#292232;color:#f1eaf7;b
    </div>
    <div class="small" style="margin-top:10px">عدّاد تسبيح</div>
    <div style="font-size:38px;margin:18px" id="counter">0</div>
-   <button type="button" class="btn primary" id="countZekrBtn">سبّح</button>
-   <button type="button" class="btn secondary" id="resetZekrBtn">تصفير</button>
+   <button type="button" class="btn primary" id="countZekrBtn" onclick="window.incrementZekr && window.incrementZekr()">سبّح</button>
+   <button type="button" class="btn secondary" id="resetZekrBtn" onclick="window.resetZekr && window.resetZekr()">تصفير</button>
    <button type="button" class="btn secondary" id="vibToggleBtn" onclick="toggleVib()">الاهتزاز: مفعّل</button>
   </div>
  </section>
@@ -264,15 +265,19 @@ body.dark textarea,body.dark input[type=text]{background:#292232;color:#f1eaf7;b
 </div>
 
 <script>
-window.showPanel = function(id){
- document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active');});
- var el=document.getElementById(id);
- if(el)el.classList.add('active');
- document.querySelectorAll('.nav').forEach(function(n){n.classList.toggle('active',n.dataset.panel===id);});
- var hdr=document.querySelector('header');
- if(hdr)hdr.style.display=id==='home'?'':'none';
- window.scrollTo(0,0);
+window.showPanel = function(id) {
+  try {
+    document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
+    var el = document.getElementById(id);
+    if (el) el.classList.add('active');
+    document.querySelectorAll('.nav').forEach(function(n){ n.classList.toggle('active', n.dataset.panel === id); });
+    var hdr = document.querySelector('header');
+    if (hdr) hdr.style.display = id === 'home' ? '' : 'none';
+    window.scrollTo(0, 0);
+  } catch (e) {}
 };
+</script>
+<script>
 try {
 const messages={
  1:["بداية هادية","كل يوم جديد صفحة بيضاء، مش لازم تبدأ بسرعة، المهم تبدأ بصدق."],
@@ -392,14 +397,16 @@ function getDayIndex(d){
  const dayKey=`baseesDayIndex_${todayKey}`;
  let idx=+(safeGet(dayKey,'-1'));
  if(isNaN(idx)||idx<0||idx>=allMessagesList.length){
-  const usedRaw=safeGet('baseesUsedMsgIdx','[]');
-  let used=[];
-  try{used=JSON.parse(usedRaw)||[];}catch(e){used=[];}
-  const available=allMessagesList.map((_,i)=>i).filter(i=>!used.includes(i));
-  const pool=available.length?available:allMessagesList.map((_,i)=>i);
-  const seed=(now.getFullYear()*10000+(now.getMonth()+1)*100+now.getDate())%pool.length;
-  idx=pool[seed];
-  if(!used.includes(idx)){used.push(idx);safeSet('baseesUsedMsgIdx',JSON.stringify(used));}
+  const lastDate=safeGet('baseesLastMsgDate','');
+  let lastIdx=+(safeGet('baseesLastMsgIdx','-1'));
+  if(isNaN(lastIdx)||lastIdx<0)lastIdx=-1;
+  if(lastDate!==todayKey){
+   idx=(lastIdx+1)%allMessagesList.length;
+   safeSet('baseesLastMsgDate',todayKey);
+   safeSet('baseesLastMsgIdx',String(idx));
+  }else{
+   idx=lastIdx>=0?lastIdx:0;
+  }
   safeSet(dayKey,String(idx));
  }
  return idx;
@@ -409,6 +416,15 @@ function contentFor(d){
  const item=allMessagesList[activeMsgIdx]||allMessagesList[0];
  return [item.title,item.text];
 }
+
+function cycleTodayMessage(){
+ const nextIdx=(activeMsgIdx+1)%allMessagesList.length;
+ safeSet(`baseesDayIndex_${todayKey}`,String(nextIdx));
+ safeSet('baseesLastMsgDate',todayKey);
+ safeSet('baseesLastMsgIdx',String(nextIdx));
+ location.reload();
+}
+
 function renderDay(d){
  const item=allMessagesList[activeMsgIdx]||allMessagesList[0];
  document.getElementById('msgTitle').textContent=item.title;
@@ -588,28 +604,37 @@ function playSoftTick(){
  }catch(e){}
 }
 let count=+(safeGet('baseesZekrCount','0'))||0;
-const counterEl=document.getElementById('counter');
-counterEl.textContent=count;
-function setCounterPhrase(p){document.getElementById('counterZekrText').textContent=p}
+function getCounterEl(){return document.getElementById('counter');}
+function syncCounterUI(){
+ const el=getCounterEl();
+ if(el)el.textContent=String(count);
+}
+syncCounterUI();
+function setCounterPhrase(p){
+ const el=document.getElementById('counterZekrText');
+ if(el)el.textContent=p;
+}
 function incrementZekr(){
- count++;
+ count=(Number(count)||0)+1;
  safeSet('baseesZekrCount',String(count));
- counterEl.textContent=count;
+ syncCounterUI();
  if(vibEnabled){
   if(navigator.vibrate)try{navigator.vibrate(18);}catch(e){}
   playSoftTick();
  }
 }
-const countZekrBtn=document.getElementById('countZekrBtn');
-const resetZekrBtn=document.getElementById('resetZekrBtn');
 function resetZekr(){
  count=0;
  safeSet('baseesZekrCount','0');
- counterEl.textContent='0';
+ syncCounterUI();
  showToast('تم تصفير عدّاد التسبيح');
 }
-if(countZekrBtn){countZekrBtn.onclick=incrementZekr;}
-if(resetZekrBtn){resetZekrBtn.onclick=resetZekr;}
+window.incrementZekr=incrementZekr;
+window.resetZekr=resetZekr;
+const countZekrBtn=document.getElementById('countZekrBtn');
+const resetZekrBtn=document.getElementById('resetZekrBtn');
+if(countZekrBtn){countZekrBtn.addEventListener('click',incrementZekr);}
+if(resetZekrBtn){resetZekrBtn.addEventListener('click',resetZekr);}
 
 let stepsData=null;
 try{stepsData=JSON.parse(safeGet('baseesStepsDaily','null'));}catch(e){stepsData=null;}
@@ -632,6 +657,8 @@ function renderSteps(){
 }
 function changeSteps(d){stepsVal=Math.min(5000,Math.max(0,stepsVal+d));renderSteps();}
 function resetSteps(){stepsVal=0;goalReachedShown=false;renderSteps();showToast('تم تصفير الخطوات');}
+window.changeSteps=changeSteps;
+window.resetSteps=resetSteps;
 
 let lastStepTime=0;
 let lastMag=null;
@@ -774,7 +801,7 @@ function copyAppInvite(){
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(err => console.log('SW registration failed:', err));
+    navigator.serviceWorker.register('./sw.js?v=19').then(reg => reg.update()).catch(err => console.log('SW registration failed:', err));
   });
 }
 </script>
