@@ -264,6 +264,16 @@ body.dark textarea,body.dark input[type=text]{background:#292232;color:#f1eaf7;b
 </div>
 
 <script>
+window.showPanel = function(id){
+ document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active');});
+ var el=document.getElementById(id);
+ if(el)el.classList.add('active');
+ document.querySelectorAll('.nav').forEach(function(n){n.classList.toggle('active',n.dataset.panel===id);});
+ var hdr=document.querySelector('header');
+ if(hdr)hdr.style.display=id==='home'?'':'none';
+ window.scrollTo(0,0);
+};
+try {
 const messages={
  1:["بداية هادية","كل يوم جديد صفحة بيضاء، مش لازم تبدأ بسرعة، المهم تبدأ بصدق."],
  2:["نور في الطريق","حتى لو الرؤية مش كاملة دلوقتي، خطوتك الصغيرة بتقرّبك من المكان الصح."],
@@ -418,7 +428,7 @@ function showToast(msg){
 function showPanel(id){
  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
  document.getElementById(id).classList.add('active');
- document.querySelectorAll('.nav').forEach(n=>n.classList.toggle('active',n.dataset.panel===id));
+ document.querySelectorAll('.nav').forEach(function(n){n.classList.toggle('active',n.dataset.panel===id);});
  const hdr=document.querySelector('header');
  if(hdr)hdr.style.display=id==='home'?'':'none';
  window.scrollTo(0,0);
@@ -459,8 +469,7 @@ document.getElementById('saveBtn').onclick=()=>{
  showToast('اتحفظت في المفضلة 🤍');
 };
 function shareMessage(){
- const text=`${document.getElementById('msgTitle').textContent} — بصيص
-${document.getElementById('msgText').textContent}`;
+ const text=`${document.getElementById('msgTitle').textContent} — بصيص\n${document.getElementById('msgText').textContent}`;
  if(navigator.share){navigator.share({title:'بصيص',text}).catch(()=>{})}
  else if(navigator.clipboard){navigator.clipboard.writeText(text).then(()=>showToast('تم نسخ الرسالة 🤍'))}
 }
@@ -754,6 +763,12 @@ function copyAppInvite(){
   document.getElementById('shareAppStatus').textContent='تم نسخ نص الدعوة ✓';
   showToast('تم نسخ الدعوة 🤍');
  });
+}
+
+} catch (err) {
+ console.error('Basees init error:', err);
+ var t=document.getElementById('toastBox');
+ if(t){t.textContent='تنبيه: '+(err&&err.message?err.message:'خطأ في التهيئة');t.classList.add('show');setTimeout(function(){t.classList.remove('show');},4000);}
 }
 </script>
 <script>
