@@ -1,6 +1,48 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
+<script>
+window.showPanel = function(id){
+  try{
+    document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
+    var el = document.getElementById(id);
+    if(el) el.classList.add('active');
+    document.querySelectorAll('.nav').forEach(function(n){ n.classList.toggle('active', n.dataset.panel === id); });
+    var hdr = document.querySelector('header');
+    if(hdr) hdr.style.display = id === 'home' ? '' : 'none';
+    window.scrollTo(0, 0);
+  }catch(e){}
+};
+
+window.applyPalette = function(key){
+  try{
+    var palettes = {
+      lavender: {bg:'#f4f1fa', card:'#ffffff', accent:'#7c5dfa', muted:'#6b657d'},
+      mint:     {bg:'#eef7f4', card:'#ffffff', accent:'#2d8a6e', muted:'#546e66'},
+      rose:     {bg:'#fdf2f4', card:'#ffffff', accent:'#c85a7c', muted:'#7a5a64'},
+      sand:     {bg:'#faf5ec', card:'#ffffff', accent:'#b47b38', muted:'#736655'},
+      night:    {bg:'#eef3fa', card:'#ffffff', accent:'#3b66a6', muted:'#56657a'},
+      berry:    {bg:'#f7eff6', card:'#ffffff', accent:'#8c3f73', muted:'#6e5566'}
+    };
+    var p = palettes[key] || palettes.lavender;
+    var r = document.documentElement;
+    r.style.setProperty('--bg', p.bg);
+    r.style.setProperty('--card', p.card);
+    r.style.setProperty('--accent', p.accent);
+    r.style.setProperty('--muted', p.muted);
+    try{ localStorage.setItem('baseesPalette', key); }catch(e){}
+    if(typeof showToast === 'function') showToast('تم تغيير ألوان التطبيق');
+  }catch(e){}
+};
+
+document.addEventListener('DOMContentLoaded', function(){
+  try{
+    var savedPal = localStorage.getItem('baseesPalette');
+    if(savedPal && typeof window.applyPalette === 'function') window.applyPalette(savedPal);
+  }catch(e){}
+});
+</script>
+
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#8061a8">
@@ -57,6 +99,35 @@ body.dark textarea,body.dark input[type=text]{background:#292232;color:#f1eaf7;b
 .toast{position:fixed;bottom:92px;left:50%;transform:translateX(-50%);background:#30263c;color:#fff;padding:10px 16px;border-radius:14px;font-size:12px;z-index:60;opacity:0;pointer-events:none;transition:opacity .25s ease}
 .toast.show{opacity:1}
 </style>
+<script>
+window.showChallengePraise = function(msg){
+  try{
+    var phrases = [
+      'أحسنتِ! خطوة صغيرة النهاردة بتصنع فرق كبير بكرة 🤍',
+      'فخورة بيكِ إنك أنجزتِ التحدي ده، كمّلي على نفس النور ✨',
+      'برافو عليكِ! كل مرة بتثبتي لنفسك إنك قدّها 🌸',
+      'إنجاز جميل النهاردة، خدي نفس وابتسمي لنفسك 💛',
+      'ممتازة! استمري، الخطوات الهادية هي اللي بتدوم 🌿'
+    ];
+    var box = document.getElementById('challengePraise');
+    if(!box){
+      var chPanel = document.getElementById('challenges') || document.getElementById('challenge');
+      if(chPanel){
+        box = document.createElement('div');
+        box.id = 'challengePraise';
+        box.className = 'card small';
+        box.style.marginTop = '12px';
+        chPanel.appendChild(box);
+      }
+    }
+    if(box){
+      box.textContent = msg || phrases[Math.floor(Math.random() * phrases.length)];
+      box.style.display = 'block';
+    }
+    if(typeof showToast === 'function') showToast('أحسنتِ! تم إنجاز التحدي 🤍');
+  }catch(e){}
+};
+</script>
 </head>
 <body>
 <div class="toast" id="toastBox"></div>
@@ -78,7 +149,6 @@ body.dark textarea,body.dark input[type=text]{background:#292232;color:#f1eaf7;b
    <div class="actions">
     <button class="btn primary" id="saveBtn">♡ احفظ الرسالة</button>
     <button class="btn secondary" id="shareBtn" onclick="shareMessage()">مشاركة</button>
-    <button type="button" class="btn secondary" id="nextMsgBtn" onclick="cycleTodayMessage()">رسالة مختلفة</button>
    </div>
   </div>
  </section>
@@ -96,22 +166,16 @@ body.dark textarea,body.dark input[type=text]{background:#292232;color:#f1eaf7;b
    <button class="tile" onclick="showPanel('rating')"><div class="emoji">⭐</div><strong>رأيك يهمنا</strong><span>قيّم بصيص واقترح علينا</span></button>
    <button class="tile" onclick="showPanel('shareApp')"><div class="emoji">📤</div><strong>مشاركة التطبيق</strong><span>ابعت بصيص للي تحبهم</span></button>
   </div>
-  <div class="card" id="googleAccountCard" style="margin-top:14px">
-   <div class="row" style="gap:10px;flex-wrap:wrap">
-    <div>
-     <div class="msg-title" style="margin:0;font-size:15px">حساب جوجل (اختياري)</div>
-     <div class="small" id="googleUserStatus" style="margin-top:4px">غير مسجل — بياناتك محفوظة محليًا على الجهاز</div>
+  
+     
     </div>
     <div class="actions" style="margin:0">
-     <button type="button" class="btn primary" id="googleSignInBtn" onclick="openGoogleSignIn()">تسجيل بحساب جوجل</button>
-     <button type="button" class="btn secondary" id="googleSignOutBtn" onclick="signOutGoogle()" style="display:none">خروج</button>
+     
+     
     </div>
    </div>
-   <div id="googleSetupBox" style="display:none;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)">
-    <div class="small" style="margin-bottom:8px;line-height:1.7">لربط تسجيل الدخول الحقيقي بجوجل (Google Identity Services)، أدخل <b>Google Client ID</b> مرة واحدة أو استخدم ربط سريع محلي للتجربة:</div>
-    <input type="text" id="googleClientIdInput" placeholder="xxxx.apps.googleusercontent.com" style="margin-bottom:8px">
-    <div class="actions" style="margin-top:0">
-     <button type="button" class="btn primary" onclick="saveGoogleClientIdAndConnect()">ربط جوجل الحقيقي</button>
+    مرة واحدة أو استخدم ربط سريع محلي للتجربة:</div>
+    
      <button type="button" class="btn secondary" onclick="demoGoogleConnect()">ربط سريع محلي</button>
     </div>
    </div>
@@ -394,32 +458,15 @@ const now=new Date(), today=now.getDate();
 const todayKey=`${now.getFullYear()}-${now.getMonth()+1}-${now.getDate()}`;
 const allMessagesList=Object.keys(messages).map(k=>({day:+k,title:messages[k][0],text:messages[k][1]}));
 function getDayIndex(d){
- const dayKey=`baseesDayIndex_${todayKey}`;
- let idx=+(safeGet(dayKey,'-1'));
- if(isNaN(idx)||idx<0||idx>=allMessagesList.length){
-  const lastDate=safeGet('baseesLastMsgDate','');
-  let lastIdx=+(safeGet('baseesLastMsgIdx','-1'));
-  if(isNaN(lastIdx)||lastIdx<0)lastIdx=-1;
-  if(lastDate!==todayKey){
-   idx=(lastIdx+1)%allMessagesList.length;
-   safeSet('baseesLastMsgDate',todayKey);
-   safeSet('baseesLastMsgIdx',String(idx));
-  }else{
-   idx=lastIdx>=0?lastIdx:0;
-  }
-  safeSet(dayKey,String(idx));
- }
- return idx;
+ const dayOfMonth = (d && typeof d.getDate === 'function') ? d.getDate() : (new Date()).getDate();
+ const idx = (dayOfMonth - 1) % allMessagesList.length;
+ return Math.max(0, Math.min(allMessagesList.length - 1, idx));
 }
 const activeMsgIdx=getDayIndex(today);
 function contentFor(d){
  const item=allMessagesList[activeMsgIdx]||allMessagesList[0];
  return [item.title,item.text];
-}
-
-function cycleTodayMessage(){
- const nextIdx=(activeMsgIdx+1)%allMessagesList.length;
- safeSet(`baseesDayIndex_${todayKey}`,String(nextIdx));
+}`,String(nextIdx));
  safeSet('baseesLastMsgDate',todayKey);
  safeSet('baseesLastMsgIdx',String(nextIdx));
  location.reload();
@@ -801,7 +848,7 @@ function copyAppInvite(){
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js?v=19').then(reg => reg.update()).catch(err => console.log('SW registration failed:', err));
+    navigator.serviceWorker.register('./sw.js?v=22').then(reg => reg.update()).catch(err => console.log('SW registration failed:', err));
   });
 }
 </script>
@@ -832,7 +879,7 @@ function renderGoogleUser(){
   if(outBtn)outBtn.style.display='none';
  }
 }
-function openGoogleSignIn(){
+function void(0){
  const box=document.getElementById('googleSetupBox');
  if(box)box.style.display=box.style.display==='none'?'block':'none';
 }
